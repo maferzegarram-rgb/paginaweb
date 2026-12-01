@@ -156,6 +156,9 @@ const pintarDatos = () => {
     const esc = (t) => String(t).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
     cont.innerHTML = c.resenas.map((r) => `<figure class="resena"><p class="estrellas" aria-label="${r.estrellas || 5} de 5">${'★'.repeat(r.estrellas || 5)}</p><blockquote>“${esc(r.texto)}”</blockquote><figcaption>${esc(r.nombre)}${r.detalle ? ' · ' + esc(r.detalle) : ''}</figcaption></figure>`).join('');
     const vacio = document.querySelector('[data-resenas-vacio]'); if (vacio) vacio.hidden = true;
+    // Con reseñas, se muestran la sección y su enlace en el menú
+    const sec = document.getElementById('resenas'); if (sec) sec.hidden = false;
+    document.querySelectorAll('[data-nav-resenas]').forEach((a) => { a.hidden = false; });
   }
   if (c.precioDesde) {
     document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = tx(`Desde ${c.precioDesde} / noche`, `From ${c.precioDesde} / night`); });

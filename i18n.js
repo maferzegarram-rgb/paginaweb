@@ -62,8 +62,8 @@ const TRADUCCIONES = {
   'Cocina equipada y mesa para 4': 'Equipped kitchen and table for 4',
   'Un espacio sereno en tonos crema y madera, con luz natural y vista a la ciudad. La sala tiene sofá amplio, Smart TV y una pared de listones con luz cálida para las noches. El comedor se abre a la cocina, equipada con horno, cocina a gas, refrigeradora y todo lo necesario para cocinar como en casa.':
     'A calm space in cream and wood tones, with natural light and city views. The living room has a large sofa, a Smart TV and a slatted wall with warm lighting for the evenings. The dining area opens onto the kitchen, equipped with an oven, gas stove, fridge and everything you need to cook as you would at home.',
-  'Dos dormitorios, el 1 con cama queen y el 2 con cama king, con almohadas y mantas adicionales, cortinas opacas y espacio para guardar tu ropa. Dos baños completos con agua caliente, secadora de pelo, champú, acondicionador y jabón. Además, cocina equipada, comedor, balcón privado, zona de trabajo y clóset de lavado con lavaseca. Ideal para familias, parejas o amigos que buscan tranquilidad sin alejarse de todo.':
-    'Two bedrooms, number 1 with a queen bed and number 2 with a king bed, with extra pillows and blankets, blackout curtains and space for your clothes. Two full bathrooms with hot water, hair dryer, shampoo, conditioner and soap. Plus an equipped kitchen, dining area, private balcony, workspace and a laundry closet with a washer-dryer. Ideal for families, couples or friends looking for calm without being far from everything.',
+  'Los dormitorios tienen almohadas y mantas adicionales, cortinas opacas y espacio para guardar tu ropa. Dos baños completos con agua caliente, secadora de pelo, champú, acondicionador y jabón. Además, balcón privado, zona de trabajo y lavaseca. Ideal para familias, parejas o amigos que buscan tranquilidad sin alejarse de todo.':
+    'The bedrooms have extra pillows and blankets, blackout curtains and space for your clothes. Two full bathrooms with hot water, hair dryer, shampoo, conditioner and soap. Plus a private balcony, workspace and washer-dryer. Ideal for families, couples or friends looking for calm without being far from everything.',
   'Dormitorios': 'Bedrooms',
   'Dormitorio 1 con cama queen y dormitorio 2 (principal) con cama king': 'Bedroom 1 with a queen bed and bedroom 2 (main) with a king bed',
   'Baños': 'Bathrooms',
@@ -156,6 +156,12 @@ const TRADUCCIONES = {
   'Un edificio nuevo, diseñado por el estudio Reusche + Reyna Atelier, con áreas comunes en el primer y el último piso: espacios para nadar, entrenar, trabajar o simplemente mirar el atardecer sobre el mar.':
     'A new building designed by the studio Reusche + Reyna Atelier, with shared spaces on the ground and top floors: places to swim, work out, work or simply watch the sunset over the ocean.',
   'Coworking': 'Coworking',
+  'Camas': 'Beds',
+  'Dormitorio 1: queen · Dormitorio 2 (principal): king': 'Bedroom 1: queen · Bedroom 2 (main): king',
+  '2 completos': '2 full bathrooms',
+  'Áreas comunes en el primer y el último piso: espacios para nadar, entrenar, trabajar o simplemente mirar el atardecer sobre el mar.': 'Shared spaces on the ground and top floors: places to swim, work out, work or simply watch the sunset over the ocean.',
+  'El último piso también tiene lavandería. Algunas áreas se usan con reserva previa, según las normas del edificio: te ayudamos a reservarlas para tus fechas.': 'The top floor also has a laundry room. Some spaces require advance booking under building rules: we will help you reserve them for your dates.',
+  'Respondemos en menos de una hora.': 'We reply in under an hour.',
   'En la azotea, con vista al mar y atardeceres de postal.': 'On the rooftop, with ocean views and postcard sunsets.',
   'Mesas amplias y buena conexión para trabajar a distancia.': 'Large tables and a good connection for remote work.',
   'Césped, sofás y sombra para pasar la tarde.': 'Lawn, sofas and shade to spend the afternoon.',

@@ -641,3 +641,16 @@ body.con-barra { padding-bottom: 76px; }
 .leyenda-item, .leyenda-texto { min-width: 0; }
 .leyenda-texto strong { overflow-wrap: anywhere; }
 @media (max-width: 400px) { .mapa-leyenda-filtros { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Auditoría: ajustes ---------- */
+.area-piso { display: block; margin-bottom: 2px; font: 600 10px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .14em; color: var(--marron-profundo); }
+.area-reserva { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--beige-calido); font: 600 10px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .1em; }
+.listo-contacto { list-style: none; padding: 0; margin: var(--space-8) 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-8); }
+.listo-contacto li[hidden] { display: none; }
+.listo-contacto a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: var(--marfil); text-decoration: none;
+  font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em; }
+.listo-contacto a:hover { text-decoration: underline; }
+.listo-contacto [data-correo-texto] { text-transform: none; letter-spacing: .02em; }
+.video-bloque[hidden], section[hidden] { display: none; }
+
+.menu a[hidden] { display: none; }
