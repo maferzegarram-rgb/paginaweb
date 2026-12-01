@@ -9,9 +9,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" as="image" href="img/hero.webp" media="(min-width: 720px)">
   <link rel="preload" as="image" href="img/hero-movil.webp" media="(max-width: 719px)">
-  <link rel="stylesheet" href="tokens.css?v=13">
+  <link rel="stylesheet" href="tokens.css?v=14">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -255,38 +255,46 @@
       <div class="wrap">
         <h2 class="titulo-seccion revelar">El edificio</h2>
         <p class="intro revelar">Un edificio nuevo, diseñado por el estudio Reusche + Reyna Atelier, con áreas comunes en el primer y el último piso: espacios para nadar, entrenar, trabajar o simplemente mirar el atardecer sobre el mar.</p>
-        <div class="mosaico" data-galeria>
-          <figure class="revelar destacado">
+        <div class="areas" data-galeria>
+          <figure class="area revelar">
             <button class="foto-btn" type="button"><img class="foto" src="img/fotos/piscina-2.webp" data-full="img/fotos/grande/piscina-2.webp" alt="Piscina en la azotea al atardecer, con vista al mar" width="720" height="1074" loading="lazy"></button>
-            <figcaption>Piscina</figcaption>
+            <span class="area-icono" aria-hidden="true"><svg class="icono"><use href="#i-piscina"/></svg></span>
+            <figcaption><strong>Piscina</strong>En la azotea, con vista al mar y atardeceres de postal.</figcaption>
           </figure>
-          <figure class="revelar">
+          <figure class="area revelar">
             <button class="foto-btn" type="button"><img class="foto" src="img/fotos/area-de-trabajo-2.webp" data-full="img/fotos/grande/area-de-trabajo-2.webp" alt="Coworking con sillones y mesa de trabajo" width="720" height="960" loading="lazy"></button>
-            <figcaption>Coworking</figcaption>
+            <span class="area-icono" aria-hidden="true"><svg class="icono"><use href="#i-coworking"/></svg></span>
+            <figcaption><strong>Coworking</strong>Mesas amplias y buena conexión para trabajar a distancia.</figcaption>
           </figure>
-          <figure class="revelar">
+          <figure class="area revelar">
             <button class="foto-btn" type="button"><img class="foto" src="img/fotos/terraza-1.webp" data-full="img/fotos/grande/terraza-1.webp" alt="Zona de picnic con césped, sofá y cojines" width="720" height="960" loading="lazy"></button>
-            <figcaption>Zona de picnic</figcaption>
+            <span class="area-icono" aria-hidden="true"><svg class="icono"><use href="#i-arbol"/></svg></span>
+            <figcaption><strong>Zona de picnic</strong>Césped, sofás y sombra para pasar la tarde.</figcaption>
           </figure>
-          <figure class="revelar">
+          <figure class="area revelar">
             <button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-1.webp" data-full="img/fotos/grande/fotos-adicionales-1.webp" alt="Zona de parrilla con cocina y mesa compartida" width="720" height="954" loading="lazy"></button>
-            <figcaption>Zona de parrilla</figcaption>
+            <span class="area-icono" aria-hidden="true"><svg class="icono"><use href="#i-parrilla"/></svg></span>
+            <figcaption><strong>Zona de parrilla</strong>Cocina y mesa compartida para una buena parrillada.</figcaption>
           </figure>
-          <figure class="revelar">
+          <figure class="area revelar">
             <button class="foto-btn" type="button"><img class="foto" src="img/fotos/gimnasio-1.webp" data-full="img/fotos/grande/gimnasio-1.webp" alt="Gimnasio del edificio" width="720" height="960" loading="lazy"></button>
-            <figcaption>Gimnasio</figcaption>
+            <span class="area-icono" aria-hidden="true"><svg class="icono"><use href="#i-gimnasio"/></svg></span>
+            <figcaption><strong>Gimnasio</strong>Equipado para que no pierdas tu rutina.</figcaption>
           </figure>
-          <figure class="revelar">
+          <figure class="area revelar">
             <button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-4.webp" data-full="img/fotos/grande/fotos-adicionales-4.webp" alt="Jardín interno con iluminación cálida" width="720" height="960" loading="lazy"></button>
-            <figcaption>Jardín interno</figcaption>
+            <span class="area-icono" aria-hidden="true"><svg class="icono"><use href="#i-arbol"/></svg></span>
+            <figcaption><strong>Jardín interno</strong>Un respiro verde con iluminación cálida.</figcaption>
           </figure>
-          <figure class="revelar">
+          <figure class="area revelar">
             <button class="foto-btn" type="button"><img class="foto" src="img/fotos/terraza-3.webp" data-full="img/fotos/grande/terraza-3.webp" alt="Terraza común con bancas" width="720" height="960" loading="lazy"></button>
-            <figcaption>Terraza común</figcaption>
+            <span class="area-icono" aria-hidden="true"><svg class="icono"><use href="#i-balcon"/></svg></span>
+            <figcaption><strong>Terraza común</strong>Bancas al aire libre para leer o conversar.</figcaption>
           </figure>
-          <figure class="revelar">
+          <figure class="area revelar">
             <button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-6.webp" data-full="img/fotos/grande/fotos-adicionales-6.webp" alt="Lobby del edificio" width="720" height="960" loading="lazy"></button>
-            <figcaption>Lobby</figcaption>
+            <span class="area-icono" aria-hidden="true"><svg class="icono"><use href="#i-seguridad"/></svg></span>
+            <figcaption><strong>Lobby</strong>Ingreso con seguridad las 24 horas.</figcaption>
           </figure>
         </div>
         <div class="niveles">
@@ -380,32 +388,15 @@
       </div>
     </section>
 
-    <!-- TUS ANFITRIONES (cuando tengas reseñas en Airbnb, se pueden agregar aquí) -->
-    <section id="anfitriones" class="seccion">
+    <!-- RESEÑAS: se llenan desde script.js (CASA_PARDO.resenas) -->
+    <section id="resenas" class="seccion">
       <div class="wrap">
-        <h2 class="titulo-seccion revelar">Tus anfitriones</h2>
-        <div class="anfitriones">
-          <div class="revelar">
-            <p class="cita">Venimos de la arquitectura, y se nota en los detalles: cada espacio de Casa Pardo está pensado para que descanses, trabajes y disfrutes Miraflores como en casa.</p>
-            <p class="calificacion" data-calificacion data-dinamico hidden></p>
-          </div>
-          <ul class="indicadores revelar">
-            <li><span class="dato">100 %</span>Índice de respuesta</li>
-            <li><span class="dato">&lt; 1 h</span>Tiempo de respuesta</li>
-            <li><span class="dato">24 h</span>Seguridad en el edificio</li>
-            <li><span class="dato">Nuevo</span>Sé de los primeros en hospedarte</li>
-          </ul>
-        </div>
-        <div id="resenas" class="resenas-bloque">
-          <h2 class="titulo-seccion revelar">Reseñas</h2>
-          <div class="resenas" data-resenas data-dinamico></div>
-          <div class="resenas-vacio revelar" data-resenas-vacio>
-            <p class="cita">Nuestro anuncio es nuevo en Airbnb y aún no tiene reseñas.</p>
-            <p>Sé de los primeros en hospedarte y contarnos tu experiencia. Cada reseña aparecerá aquí.</p>
-          </div>
-        </div>
-        <div class="centrado cta-resenas">
-          <a href="https://www.airbnb.com.pe/rooms/1820381652735442313" class="btn btn-primario" target="_blank" rel="noopener">Reserva ahora</a>
+        <h2 class="titulo-seccion revelar">Reseñas</h2>
+        <p class="calificacion centrado" data-calificacion data-dinamico hidden></p>
+        <div class="resenas" data-resenas data-dinamico></div>
+        <div class="resenas-vacio revelar" data-resenas-vacio>
+          <p class="cita">Nuestro anuncio es nuevo en Airbnb y aún no tiene reseñas.</p>
+          <p>Sé de los primeros en hospedarte y contarnos tu experiencia. Cada reseña aparecerá aquí.</p>
         </div>
       </div>
     </section>
@@ -449,6 +440,19 @@
     </section>
 
     <!-- PREGUNTAS FRECUENTES -->
+    <!-- ¿LISTO PARA RESERVAR? -->
+    <section class="seccion wrap">
+      <div class="listo revelar">
+        <h2 class="listo-titulo">¿Listo para reservar?</h2>
+        <p>Elige la opción que prefieras.</p>
+        <div class="listo-botones">
+          <a class="btn btn-primario" href="https://www.airbnb.com.pe/rooms/1820381652735442313" target="_blank" rel="noopener">Reservar en Airbnb</a>
+          <a class="btn btn-borde" href="https://ig.me/m/casapardo669" target="_blank" rel="noopener" data-directo>Reservar directo</a>
+        </div>
+        <p class="listo-nota" data-directo-nota data-dinamico>Reserva directo escribiéndonos por Instagram.</p>
+      </div>
+    </section>
+
     <section id="preguntas" class="seccion"><div class="wrap angosto">
       <h2 class="titulo-seccion revelar">Preguntas frecuentes</h2>
       <details>
@@ -485,9 +489,9 @@
     <a href="https://www.airbnb.com.pe/rooms/1820381652735442313" class="btn btn-primario" target="_blank" rel="noopener" tabindex="-1">Reserva ahora</a>
   </div>
 
-  <!-- Botón de WhatsApp: aparece cuando configuras tu número en script.js -->
-  <a class="whatsapp" data-whatsapp hidden target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.1-.7 1.4-.5.4-1.3.6-2.3.3-1.5-.5-2.9-1.5-4-2.8-.8-1-1.3-2-1.3-2.9 0-.8.3-1.3.5-1.6z"/></svg>
+  <!-- Botón flotante: abre WhatsApp si está configurado; si no, lleva a las preguntas frecuentes -->
+  <a class="preguntas-flotante" href="#preguntas" data-preguntas>
+    <svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg><span>¿Preguntas?</span>
   </a>
 
   <footer class="footer">
@@ -513,9 +517,9 @@
     <button class="visor-nav visor-next" type="button" aria-label="Foto siguiente">›</button>
     <p class="visor-pie" data-dinamico></p>
   </dialog>
-  <script src="i18n.js?v=13"></script>
-  <script src="script.js?v=13"></script>
+  <script src="i18n.js?v=14"></script>
+  <script src="script.js?v=14"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="mapa.js?v=13"></script>
+  <script src="mapa.js?v=14"></script>
 </body>
 </html>

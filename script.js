@@ -11,7 +11,7 @@ const CASA_PARDO = {
   airbnb: 'https://www.airbnb.com.pe/rooms/1820381652735442313',
   correo: '',          // tu correo de contacto, ej: 'casapardo669@gmail.com'
   // Reseñas: copia aquí las de Airbnb cuando lleguen. Ejemplo:
-  // { texto: 'Todo impecable y muy bien ubicado.', nombre: 'Lucía', detalle: 'Diciembre de 2026' },
+  // { texto: 'Todo impecable y muy bien ubicado.', nombre: 'Lucía', detalle: 'Diciembre de 2026', estrellas: 5 },
   resenas: [
   ],
 };
@@ -131,6 +131,16 @@ const pintarDatos = () => {
     });
     document.querySelectorAll('[data-calificacion-corta]').forEach((el) => { el.textContent = `★ ${c.calificacion}${resenas}`; });
   }
+  // Reservar directo y ¿Preguntas?: WhatsApp si está configurado; si no, Instagram / preguntas frecuentes
+  const wa = c.whatsapp ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(c.mensajeWhatsapp)}` : '';
+  document.querySelectorAll('[data-directo]').forEach((a) => { if (wa) a.href = wa; });
+  document.querySelectorAll('[data-directo-nota]').forEach((el) => {
+    el.textContent = wa ? tx('Reserva directo escribiéndonos por WhatsApp.', 'Book direct by messaging us on WhatsApp.')
+      : tx('Reserva directo escribiéndonos por Instagram.', 'Book direct by messaging us on Instagram.');
+  });
+  document.querySelectorAll('[data-preguntas]').forEach((a) => {
+    if (wa) { a.href = wa; a.target = '_blank'; a.rel = 'noopener'; }
+  });
   if (c.correo) {
     document.querySelectorAll('[data-correo]').forEach((a) => { a.href = `mailto:${c.correo}`; });
     document.querySelectorAll('[data-correo-texto]').forEach((el) => { el.textContent = c.correo; });
@@ -139,7 +149,7 @@ const pintarDatos = () => {
   const cont = document.querySelector('[data-resenas]');
   if (cont && c.resenas.length && !cont.children.length) {
     const esc = (t) => String(t).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
-    cont.innerHTML = c.resenas.map((r) => `<figure class="resena"><blockquote>“${esc(r.texto)}”</blockquote><figcaption>${esc(r.nombre)}${r.detalle ? ' · ' + esc(r.detalle) : ''}</figcaption></figure>`).join('');
+    cont.innerHTML = c.resenas.map((r) => `<figure class="resena"><p class="estrellas" aria-label="${r.estrellas || 5} de 5">${'★'.repeat(r.estrellas || 5)}</p><blockquote>“${esc(r.texto)}”</blockquote><figcaption>${esc(r.nombre)}${r.detalle ? ' · ' + esc(r.detalle) : ''}</figcaption></figure>`).join('');
     const vacio = document.querySelector('[data-resenas-vacio]'); if (vacio) vacio.hidden = true;
   }
   if (c.precioDesde) {
@@ -152,7 +162,7 @@ document.addEventListener('idioma', pintarDatos);
 // Barra de reserva fija: aparece al pasar la portada (solo en celular, por CSS)
 const barra = document.querySelector('.barra-reserva');
 const hero = document.querySelector('.hero');
-const botonWa = document.querySelector('.whatsapp');
+const botonWa = document.querySelector('.preguntas-flotante');
 if (barra && hero && 'IntersectionObserver' in window) {
   document.body.classList.add('con-barra');
   new IntersectionObserver(([e]) => {

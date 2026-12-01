@@ -524,3 +524,39 @@ body.con-barra { padding-bottom: 76px; }
 .leaflet-popup-content strong { font: 400 17px/22px var(--font-display); }
 .leaflet-container a { color: var(--marron-profundo); }
 @media (min-width: 900px) { .mapa { height: 520px; } .ubicacion { grid-template-columns: 1fr 1.5fr; } }
+
+/* ---------- Áreas comunes como tarjetas ---------- */
+.areas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-4); }
+.area { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.area .foto-btn { border-radius: var(--radius-lg); }
+.area .foto { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); }
+.area-icono { width: 52px; height: 52px; margin-top: -26px; position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--marfil); border: 1px solid var(--taupe); color: var(--marron-tierra); }
+.area-icono .icono { width: 26px; height: 26px; }
+.area figcaption { margin-top: var(--space-2); text-transform: none; letter-spacing: 0; font: var(--text-pequeno) var(--font-sans); max-width: 30ch; }
+.area figcaption strong { display: block; font: 400 20px/26px var(--font-display); margin-bottom: 4px; }
+@media (min-width: 900px) { .areas { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------- ¿Listo para reservar? ---------- */
+.listo { padding: var(--space-16) var(--space-4); border-radius: var(--radius-lg); background: var(--carbon); color: var(--marfil); text-align: center; }
+.listo-titulo { color: var(--marfil); font: 400 var(--text-titulo-1) var(--font-display); margin-bottom: var(--space-2); }
+.listo-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); margin-top: var(--space-8); }
+.btn-borde { background: transparent; color: var(--marfil); border-color: var(--marfil); }
+.btn-borde:hover { background: var(--marfil); color: var(--carbon); opacity: 1; }
+.listo .btn-primario { background: var(--marfil); color: var(--carbon); }
+.listo-nota { margin: var(--space-4) 0 0; font: var(--text-pequeno) var(--font-sans); opacity: .85; }
+.listo :focus-visible { outline-color: var(--marfil); }
+
+/* ---------- Botón flotante ¿Preguntas? ---------- */
+.preguntas-flotante { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 21; display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-4); border-radius: 999px; background: var(--marron-profundo); color: var(--marfil); text-decoration: none;
+  font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em; box-shadow: 0 2px 8px rgba(52, 51, 47, .25);
+  transition: bottom .3s ease-out, background-color .2s; }
+.preguntas-flotante:hover { background: var(--carbon); }
+.preguntas-flotante .icono { width: 20px; height: 20px; }
+.con-barra .preguntas-flotante.subir { bottom: calc(84px + env(safe-area-inset-bottom)); }
+@media (min-width: 720px) { .preguntas-flotante { right: var(--space-8); bottom: var(--space-8); } .con-barra .preguntas-flotante.subir { bottom: var(--space-8); } }
+@media (prefers-reduced-motion: reduce) { .preguntas-flotante { transition: none; } }
+
+/* ---------- Reseñas con estrellas ---------- */
+.estrellas { margin: 0 0 var(--space-2); color: var(--marron-tierra); letter-spacing: .15em; font-size: 18px; }
