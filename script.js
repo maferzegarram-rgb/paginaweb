@@ -43,6 +43,9 @@ const ICONOS = {
   limpieza: '<path d="M9 8h5l1 3v9.5H8V11l1-3z"/><path d="M10 8V5h3l3-1.5M8 14h7"/>',
   sala: '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2.5 13a1.5 1.5 0 0 1 3 0v2h13v-2a1.5 1.5 0 0 1 3 0v5h-19v-5zM5 18v2M19 18v2"/>',
   correo: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/>',
+  arbol: '<path d="M12 21v-6"/><path d="M12 15c-4 0-6.5-2.3-6.5-5.3 0-2.4 1.7-4.2 3.8-4.6A3.8 3.8 0 0 1 12 3a3.8 3.8 0 0 1 2.7 2.1c2.1.4 3.8 2.2 3.8 4.6 0 3-2.5 5.3-6.5 5.3z"/>',
+  bolsa: '<path d="M5 8h14l-1 12.5H6L5 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>',
+  columna: '<path d="M4 20h16M5 9h14M6 9v11M10 9v11M14 9v11M18 9v11M3 9l9-5 9 5"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
 };
 document.documentElement.classList.add('js');

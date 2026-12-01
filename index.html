@@ -9,8 +9,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" as="image" href="img/hero.webp" media="(min-width: 720px)">
   <link rel="preload" as="image" href="img/hero-movil.webp" media="(max-width: 719px)">
-  <link rel="stylesheet" href="tokens.css?v=12">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="tokens.css?v=13">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -310,16 +311,15 @@
         <div class="revelar">
           <p class="direccion">Av. José Pardo 669<br>Miraflores, Lima</p>
           <p>Sobre una de las avenidas más arboladas de Miraflores, a unos 10 minutos a pie del Parque Kennedy y cerca de la costa, de cafés, restaurantes y tiendas.</p>
-          <ul class="cerca">
-            <li>Parque Kennedy, a unos 10 minutos a pie</li>
-            <li>Malecón Cisneros y Parque del Amor</li>
-            <li>Faro de la Marina</li>
-            <li>Huaca Pucllana</li>
-          </ul>
+          <p class="mapa-leyenda"><span class="mapa-radio" aria-hidden="true"></span>El círculo marca lo que tienes a 15 minutos caminando.</p>
+          <div id="mapa-lista" class="mapa-lista" data-dinamico></div>
           <a class="btn btn-claro" href="https://www.google.com/maps/search/?api=1&query=Av.+Jos%C3%A9+Pardo+669%2C+Miraflores%2C+Lima" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
-        <iframe class="mapa revelar" title="Mapa: Av. José Pardo 669, Miraflores" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=Av.%20Jos%C3%A9%20Pardo%20669%2C%20Miraflores%2C%20Lima&z=16&output=embed"></iframe>
+        <div class="mapa-bloque revelar">
+          <div id="mapa-filtros" class="mapa-filtros" role="group" aria-label="Filtrar lugares del mapa" data-dinamico></div>
+          <div id="mapa" class="mapa" role="region" aria-label="Mapa de Casa Pardo y lugares a 15 minutos caminando"></div>
+          <p class="mapa-nota">Tiempos aproximados caminando. Datos del mapa: OpenStreetMap.</p>
+        </div>
       </div>
     </div>
     </section>
@@ -513,7 +513,9 @@
     <button class="visor-nav visor-next" type="button" aria-label="Foto siguiente">›</button>
     <p class="visor-pie" data-dinamico></p>
   </dialog>
-  <script src="i18n.js?v=12"></script>
-  <script src="script.js?v=12"></script>
+  <script src="i18n.js?v=13"></script>
+  <script src="script.js?v=13"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="mapa.js?v=13"></script>
 </body>
 </html>

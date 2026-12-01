@@ -183,6 +183,10 @@ const TRADUCCIONES = {
   'Malecón Cisneros y Parque del Amor': 'Malecón Cisneros and Love Park',
   'Faro de la Marina': 'La Marina Lighthouse',
   'Cómo llegar': 'Get directions',
+  'El círculo marca lo que tienes a 15 minutos caminando.': 'The circle shows everything within a 15-minute walk.',
+  'Tiempos aproximados caminando. Datos del mapa: OpenStreetMap.': 'Approximate walking times. Map data: OpenStreetMap.',
+  'Filtrar lugares del mapa': 'Filter places on the map',
+  'Mapa de Casa Pardo y lugares a 15 minutos caminando': 'Map of Casa Pardo and places within a 15-minute walk',
   'Mapa: Av. José Pardo 669, Miraflores': 'Map: Av. José Pardo 669, Miraflores',
 
   // Tu Miraflores
