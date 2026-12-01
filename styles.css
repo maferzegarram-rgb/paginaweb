@@ -574,3 +574,29 @@ body.con-barra { padding-bottom: 76px; }
 
 /* Los correos se muestran en minúsculas */
 [data-correo-texto] { text-transform: none; letter-spacing: .02em; }
+
+/* ---------- Ubicación unificada ---------- */
+.cerca-destacados { list-style: none; padding: 0; margin: 0 0 var(--space-8); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.cerca-destacados li { padding: var(--space-4); background: var(--marfil); border-radius: var(--radius-lg); text-align: center; font: var(--text-pequeno) var(--font-sans); }
+.cerca-min { display: block; font: 400 var(--text-titulo-1) var(--font-display); color: var(--marron-tierra); }
+.ubicacion-lista { display: grid; gap: var(--space-4); align-content: start; }
+.mapa-lista { display: block; margin: 0; }
+.mapa-lista ul { list-style: none; padding: 0; margin: 0; }
+.mapa-lista button { display: grid; grid-template-columns: 22px 1fr auto auto; align-items: center; gap: var(--space-2) var(--space-4); width: 100%; min-height: 48px;
+  padding: 8px 0; border: 0; border-bottom: 1px solid var(--taupe); background: none; color: var(--carbon); font: var(--text-pequeno) var(--font-sans); text-align: left; cursor: pointer; }
+.mapa-lista .icono { width: 20px; height: 20px; color: var(--marron-tierra); }
+.mapa-lista button:hover .lugar-nombre { text-decoration: underline; }
+.lugar-dist { color: var(--carbon); opacity: .75; white-space: nowrap; }
+.mapa-lista .min { color: var(--marron-profundo); font-weight: 600; white-space: nowrap; min-width: 52px; text-align: right; }
+.ubicacion-lista .btn { justify-self: start; }
+@media (min-width: 720px) { .cerca-destacados { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) { .ubicacion { grid-template-columns: 1fr 1.4fr; gap: var(--space-8); } }
+
+/* Ubicación en celular: mapa primero y filtros en una fila deslizable */
+@media (max-width: 899px) {
+  .ubicacion .mapa-bloque { order: -1; }
+  .mapa-filtros { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-4) var(--space-2); scrollbar-width: none; }
+  .mapa-filtros::-webkit-scrollbar { display: none; }
+  .mapa-filtros .pestana { flex: none; }
+  .mapa { height: 360px; }
+}

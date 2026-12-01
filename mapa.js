@@ -39,6 +39,14 @@
     { cat: 'diario', nombre: 'Wong Óvalo Gutiérrez', min: 16, pos: [-12.1101493, -77.0361679] },
   ];
 
+  const metros = (a, b) => {
+    const R = 6371000, r = Math.PI / 180;
+    const dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2;
+    return Math.round((2 * R * Math.asin(Math.sqrt(h))) / 50) * 50; // redondeado a 50 m
+  };
+  const distanciaTexto = (m) => (m >= 1000 ? `${(m / 1000).toFixed(1).replace('.', tx(',', '.'))} km` : `${m} m`);
+
   const icono = (nombre, clase) => L.divIcon({
     className: `pin ${clase}`,
     html: `<svg class="icono" aria-hidden="true"><use href="#i-${nombre}"/></svg>`,
@@ -88,17 +96,20 @@
       m.bindPopup(`<strong>${nombre}</strong><br>${tx(`A ${l.min} min a pie`, `${l.min} min walk`)}`);
     });
     if (filtros) {
-      const chips = [['todos', tx('Todo', 'All')], ...Object.entries(CATEGORIAS).map(([k, c]) => [k, tx(c.es, c.en)])];
+      const chips = [['todos', tx('Lo más cerca', 'Closest')], ...Object.entries(CATEGORIAS).map(([k, c]) => [k, tx(c.es, c.en)])];
       filtros.innerHTML = chips.map(([k, t]) => `<button type="button" class="pestana" data-mapa-filtro="${k}" aria-pressed="${k === filtro}">${t}</button>`).join('');
     }
     if (lista) {
-      lista.innerHTML = Object.entries(CATEGORIAS).map(([k, c]) => {
-        const items = marcadores.filter(({ l }) => l.cat === k).sort((a, b) => a.l.min - b.l.min);
-        return `<div class="mapa-grupo" data-grupo="${k}"${filtro !== 'todos' && filtro !== k ? ' hidden' : ''}>
-          <p class="etiqueta">${tx(c.es, c.en)}</p>
-          <ul>${items.map(({ l }) => `<li><button type="button" data-lugar="${LUGARES.indexOf(l)}"><span>${l.en ? tx(l.nombre, l.en) : l.nombre}</span><span class="min">${l.min} min</span></button></li>`).join('')}</ul>
-        </div>`;
-      }).join('');
+      // Lista solo de la categoría elegida; en "Lo más cerca", los 8 lugares más próximos
+      const elegidos = marcadores
+        .filter(({ l }) => filtro === 'todos' || l.cat === filtro)
+        .sort((a, b) => a.l.min - b.l.min)
+        .slice(0, filtro === 'todos' ? 8 : undefined);
+      lista.innerHTML = `<ul>${elegidos.map(({ l }) => `<li><button type="button" data-lugar="${LUGARES.indexOf(l)}">
+        <svg class="icono" aria-hidden="true"><use href="#i-${CATEGORIAS[l.cat].icono}"/></svg>
+        <span class="lugar-nombre">${l.en ? tx(l.nombre, l.en) : l.nombre}</span>
+        <span class="lugar-dist">${distanciaTexto(metros(CASA, l.pos))}</span>
+        <span class="min">${l.min} min</span></button></li>`).join('')}</ul>`;
     }
   };
 
