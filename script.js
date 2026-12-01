@@ -9,7 +9,7 @@ const CASA_PARDO = {
   calificacion: '',    // tu nota de Airbnb, ej: '4.95'
   numeroResenas: '',   // ej: '38'
   airbnb: 'https://www.airbnb.com.pe/rooms/1820381652735442313',
-  correo: '',          // tu correo de contacto, ej: 'casapardo669@gmail.com'
+  correo: 'casapardo669@gmail.com',          // tu correo de contacto, ej: 'casapardo669@gmail.com'
   // Reseñas: copia aquí las de Airbnb cuando lleguen. Ejemplo:
   // { texto: 'Todo impecable y muy bien ubicado.', nombre: 'Lucía', detalle: 'Diciembre de 2026', estrellas: 5 },
   resenas: [
