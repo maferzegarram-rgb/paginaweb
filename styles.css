@@ -455,3 +455,21 @@ body.con-barra { padding-bottom: 76px; }
 .nota-reserva { margin: var(--space-8) auto 0; max-width: 60ch; text-align: center; font: var(--text-pequeno) var(--font-sans); }
 .con-reserva::after { content: "Con reserva"; margin-left: var(--space-2); padding: 2px 8px; border-radius: 999px; background: var(--beige-calido);
   color: var(--carbon); font: 600 10px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .1em; vertical-align: middle; }
+
+/* ---------- Botones de idioma ---------- */
+.idioma { display: inline-flex; align-items: center; gap: var(--space-2); }
+.idioma button { min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer;
+  font: 600 var(--text-etiqueta) var(--font-sans); letter-spacing: .12em; color: var(--marron-profundo); }
+.idioma button[aria-pressed="true"] { color: var(--carbon); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--taupe); }
+.idioma button:hover { color: var(--carbon); }
+.idioma span { color: var(--taupe); }
+
+/* ---------- Carátula del edificio ---------- */
+.caratula { position: relative; min-height: 60vh; display: flex; align-items: flex-end; overflow: hidden; background: var(--carbon); color: var(--marfil); }
+.caratula img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 12% center; }
+.caratula::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(52, 51, 47, .78) 0%, rgba(52, 51, 47, .15) 60%, transparent 100%); }
+.caratula-capa { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--space-16) var(--space-4); }
+.caratula-titulo { font: 400 36px/42px var(--font-display); max-width: 18ch; margin: var(--space-2) 0 var(--space-2); }
+.caratula-sub { margin: 0; font: var(--text-pequeno) var(--font-sans); }
+.caratula-nota { position: absolute; z-index: 1; right: var(--space-4); bottom: var(--space-2); margin: 0; font: 400 11px/16px var(--font-sans); opacity: .8; }
+@media (min-width: 900px) { .caratula img { object-position: 60% center; } .caratula { min-height: 72vh; } .caratula-titulo { font: 400 var(--text-display) var(--font-display); } }

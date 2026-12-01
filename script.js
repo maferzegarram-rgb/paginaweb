@@ -51,6 +51,7 @@ const sprite = Object.entries(ICONOS)
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${sprite}</svg>`);
 
 // Año en el pie de página
+const tx = (es, en) => (typeof IDIOMA !== 'undefined' ? IDIOMA.tx(es, en) : es);
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Menú en celular
@@ -89,7 +90,7 @@ if (visor && visor.showModal) {
     const img = fotos[actual];
     imgVisor.src = img.dataset.full || img.currentSrc || img.src;
     imgVisor.alt = img.alt;
-    pie.textContent = `${img.alt} · ${actual + 1} de ${fotos.length}`;
+    pie.textContent = `${img.alt} · ${actual + 1} ${tx('de', 'of')} ${fotos.length}`;
   };
   document.querySelectorAll('[data-galeria]').forEach((galeria) => {
     galeria.querySelectorAll('.foto-btn').forEach((btn) => btn.addEventListener('click', () => {
@@ -109,8 +110,8 @@ if (visor && visor.showModal) {
   visor.addEventListener('close', () => origen && origen.focus());
 }
 
-// Datos configurables: WhatsApp, precio y calificación
-(() => {
+// Datos configurables: WhatsApp, precio y calificación (se vuelve a pintar al cambiar de idioma)
+const pintarDatos = () => {
   const c = CASA_PARDO;
   if (c.whatsapp) {
     const url = `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(c.mensajeWhatsapp)}`;
@@ -118,12 +119,12 @@ if (visor && visor.showModal) {
     document.querySelectorAll('[data-whatsapp-texto]').forEach((el) => { el.hidden = false; });
   }
   if (c.calificacion) {
-    const resenas = c.numeroResenas ? ` · ${c.numeroResenas} reseñas` : '';
+    const resenas = c.numeroResenas ? ` · ${c.numeroResenas} ${tx('reseñas', 'reviews')}` : '';
     document.querySelectorAll('[data-calificacion]').forEach((el) => {
       el.hidden = false;
       el.innerHTML = el.classList.contains('calificacion')
-        ? `★ ${c.calificacion}<small>en Airbnb${resenas}</small>`
-        : `★ ${c.calificacion} en Airbnb${resenas}`;
+        ? `★ ${c.calificacion}<small>${tx('en Airbnb', 'on Airbnb')}${resenas}</small>`
+        : `★ ${c.calificacion} ${tx('en Airbnb', 'on Airbnb')}${resenas}`;
     });
     document.querySelectorAll('[data-calificacion-corta]').forEach((el) => { el.textContent = `★ ${c.calificacion}${resenas}`; });
   }
@@ -133,15 +134,17 @@ if (visor && visor.showModal) {
     document.querySelectorAll('[data-correo-item]').forEach((el) => { el.hidden = false; });
   }
   const cont = document.querySelector('[data-resenas]');
-  if (cont && c.resenas.length) {
+  if (cont && c.resenas.length && !cont.children.length) {
     const esc = (t) => String(t).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
     cont.innerHTML = c.resenas.map((r) => `<figure class="resena"><blockquote>“${esc(r.texto)}”</blockquote><figcaption>${esc(r.nombre)}${r.detalle ? ' · ' + esc(r.detalle) : ''}</figcaption></figure>`).join('');
     const vacio = document.querySelector('[data-resenas-vacio]'); if (vacio) vacio.hidden = true;
   }
   if (c.precioDesde) {
-    document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = `Desde ${c.precioDesde} / noche`; });
+    document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = tx(`Desde ${c.precioDesde} / noche`, `From ${c.precioDesde} / night`); });
   }
-})();
+};
+pintarDatos();
+document.addEventListener('idioma', pintarDatos);
 
 // Barra de reserva fija: aparece al pasar la portada (solo en celular, por CSS)
 const barra = document.querySelector('.barra-reserva');
@@ -163,7 +166,9 @@ document.querySelectorAll('[data-filtrable]').forEach((galeria) => {
   const pestanas = [...document.querySelectorAll('.pestana')];
   const figuras = [...galeria.querySelectorAll('figure')];
   const nota = galeria.parentElement.querySelector('.galeria-nota');
+  let filtroActual = 'destacadas';
   const filtrar = (cat) => {
+    filtroActual = cat;
     let n = 0;
     figuras.forEach((f) => {
       const ok = f.dataset.cat.split(' ').includes(cat);
@@ -171,7 +176,7 @@ document.querySelectorAll('[data-filtrable]').forEach((galeria) => {
       if (ok && n++ === 0) f.classList.add('grande');
     });
     pestanas.forEach((p) => p.setAttribute('aria-selected', String(p.dataset.filtro === cat)));
-    if (nota) nota.textContent = `${n} fotos · toca una para verla en grande`;
+    if (nota) nota.textContent = tx(`${n} fotos · toca una para verla en grande`, `${n} photos · tap one to see it larger`);
   };
   pestanas.forEach((p) => p.addEventListener('click', () => filtrar(p.dataset.filtro)));
   // Las tarjetas de ambientes abren la galería en su pestaña
@@ -184,13 +189,14 @@ document.querySelectorAll('[data-filtrable]').forEach((galeria) => {
     sig.focus(); filtrar(sig.dataset.filtro);
   }));
   filtrar('destacadas');
+  document.addEventListener('idioma', () => filtrar(filtroActual));
 });
 
 // Reserva: el buscador y la solicitud llevan a Airbnb con las fechas (o a WhatsApp si está configurado)
 (() => {
   const hoy = new Date();
   const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  const fechaLarga = (v) => new Date(v + 'T12:00:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'long' });
+  const fechaLarga = (v) => new Date(v + 'T12:00:00').toLocaleDateString(tx('es-PE', 'en-US'), { day: 'numeric', month: 'long' });
   document.querySelectorAll('[data-reserva]').forEach((form) => {
     const llegada = form.elements.llegada;
     const salida = form.elements.salida;
@@ -206,7 +212,7 @@ document.querySelectorAll('[data-filtrable]').forEach((galeria) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (salida.value <= llegada.value) {
-        error.textContent = 'La salida debe ser después de la llegada.';
+        error.textContent = tx('La salida debe ser después de la llegada.', 'Checkout must be after check-in.');
         error.hidden = false; salida.focus(); return;
       }
       error.hidden = true;
@@ -214,7 +220,10 @@ document.querySelectorAll('[data-filtrable]').forEach((galeria) => {
       if (form.hasAttribute('data-solicitud') && CASA_PARDO.whatsapp) {
         const nombre = form.elements.nombre.value.trim();
         const comentario = form.elements.comentario.value.trim();
-        const texto = `Hola, soy ${nombre || 'un huésped interesado'}. Quisiera reservar Casa Pardo Miraflores del ${fechaLarga(llegada.value)} al ${fechaLarga(salida.value)} para ${n} ${n === '1' ? 'huésped' : 'huéspedes'}.` + (comentario ? ` ${comentario}` : '');
+        const texto = tx(
+          `Hola, soy ${nombre || 'un huésped interesado'}. Quisiera reservar Casa Pardo Miraflores del ${fechaLarga(llegada.value)} al ${fechaLarga(salida.value)} para ${n} ${n === '1' ? 'huésped' : 'huéspedes'}.`,
+          `Hi, I'm ${nombre || 'interested in staying'}. I would like to book Casa Pardo Miraflores from ${fechaLarga(llegada.value)} to ${fechaLarga(salida.value)} for ${n} ${n === '1' ? 'guest' : 'guests'}.`,
+        ) + (comentario ? ` ${comentario}` : '');
         window.open(`https://wa.me/${CASA_PARDO.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
         return;
       }
@@ -223,10 +232,28 @@ document.querySelectorAll('[data-filtrable]').forEach((galeria) => {
     });
   });
   // Con WhatsApp configurado, la solicitud se envía por WhatsApp
-  if (CASA_PARDO.whatsapp) {
+  const textosSolicitud = () => {
     const boton = document.querySelector('[data-solicitud-boton]');
     const nota = document.querySelector('[data-solicitud-nota]');
-    if (boton) boton.textContent = 'Enviar solicitud por WhatsApp';
-    if (nota) nota.textContent = 'Te respondemos en menos de una hora. La reserva se confirma y se paga por Airbnb.';
-  }
+    if (CASA_PARDO.whatsapp) {
+      if (boton) boton.textContent = tx('Enviar solicitud por WhatsApp', 'Send request via WhatsApp');
+      if (nota) nota.textContent = tx('Te respondemos en menos de una hora. La reserva se confirma y se paga por Airbnb.', 'We reply in under an hour. Bookings are confirmed and paid through Airbnb.');
+    } else {
+      if (boton) boton.textContent = tx('Ver disponibilidad en Airbnb', 'Check availability on Airbnb');
+      if (nota) nota.textContent = tx('Te llevamos a nuestro anuncio de Airbnb con tus fechas listas.', 'We take you to our Airbnb listing with your dates filled in.');
+    }
+  };
+  textosSolicitud();
+  document.addEventListener('idioma', textosSolicitud);
 })();
+
+// Idioma: botones ES | EN (las traducciones están en i18n.js)
+if (typeof IDIOMA !== 'undefined') {
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+    IDIOMA.aplicar(b.dataset.lang);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', b.dataset.lang);
+    history.replaceState(null, '', url);
+  }));
+  IDIOMA.aplicar(IDIOMA.inicial());
+}

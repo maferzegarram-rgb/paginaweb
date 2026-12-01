@@ -9,8 +9,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" as="image" href="img/hero.webp" media="(min-width: 720px)">
   <link rel="preload" as="image" href="img/hero-movil.webp" media="(max-width: 719px)">
-  <link rel="stylesheet" href="tokens.css?v=10">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="tokens.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -20,7 +20,7 @@
       <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav id="menu" class="menu" aria-label="Principal">
         <a href="#departamento">El departamento</a>
-        <a href="#edificio">El edificio</a>
+        <a href="#edificio-portada">El edificio</a>
         <a href="#ubicacion">Ubicación</a>
         <a href="#barrio">Tu Miraflores</a>
         <a href="#resenas">Reseñas</a>
@@ -29,7 +29,7 @@
           <a href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener" aria-label="Instagram de Casa Pardo"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg><span class="solo-movil">Instagram</span></a>
           <a href="https://www.tiktok.com/@casapardo669" target="_blank" rel="noopener" aria-label="TikTok de Casa Pardo"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg><span class="solo-movil">TikTok</span></a>
         </span>
-        <span class="idioma"><strong>ES</strong> | <span title="Próximamente">EN</span></span>
+        <span class="idioma" role="group" aria-label="Cambiar idioma"><button type="button" data-lang="es" aria-pressed="true" aria-label="Ver en español">ES</button><span aria-hidden="true">|</span><button type="button" data-lang="en" aria-pressed="false" aria-label="Ver en inglés">EN</button></span>
       </nav>
     </div>
   </header>
@@ -50,7 +50,7 @@
           <a href="https://www.airbnb.com.pe/rooms/1820381652735442313" class="btn btn-primario" target="_blank" rel="noopener">Reserva ahora</a>
           <a href="#galeria" class="btn btn-secundario">Ver fotos</a>
         </div>
-        <p class="hero-calificacion" data-calificacion hidden></p>
+        <p class="hero-calificacion" data-calificacion data-dinamico hidden></p>
       </div>
     </section>
 
@@ -70,7 +70,7 @@
           <select name="huespedes"><option value="1">1 huésped</option><option value="2" selected>2 huéspedes</option><option value="3">3 huéspedes</option><option value="4">4 huéspedes</option></select>
         </label>
         <button class="btn btn-primario" type="submit">Ver disponibilidad</button>
-        <p class="buscador-error" role="alert" hidden></p>
+        <p class="buscador-error" role="alert" hidden data-dinamico></p>
       </form>
     </div>
 
@@ -192,7 +192,7 @@
         <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/gimnasio-2.webp" data-full="img/fotos/grande/gimnasio-2.webp" alt="Equipamiento del gimnasio" width="720" height="960" loading="lazy"></button></figure>
         <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/area-de-lavado-1.webp" data-full="img/fotos/grande/area-de-lavado-1.webp" alt="Clóset de lavado con lavaseca" width="720" height="960" loading="lazy"></button></figure>
       </div>
-      <p class="galeria-nota">42 fotos · toca una para verla en grande</p>
+      <p class="galeria-nota" data-dinamico>42 fotos · toca una para verla en grande</p>
     
       <!-- VIDEO: cuando tengas el video, súbelo como video/casa-pardo.mp4 y cambia este bloque por:
            <video class="video-marco" controls preload="none" poster="img/fotos/grande/piscina-4.webp" src="video/casa-pardo.mp4"></video> -->
@@ -236,6 +236,17 @@
     </section>
 
     <!-- EL EDIFICIO -->
+    <!-- Carátula del edificio: render de la fachada (imagen de la inmobiliaria, también usada en el anuncio) -->
+    <section id="edificio-portada" class="caratula" aria-labelledby="titulo-edificio">
+      <img src="img/edificio-render.webp" alt="Render de la fachada del edificio sobre la Av. José Pardo, Miraflores" width="1920" height="1105" loading="lazy">
+      <div class="caratula-capa">
+        <p class="etiqueta">Av. José Pardo 669 · Miraflores</p>
+        <p class="caratula-titulo" id="titulo-edificio">Un edificio pensado para vivir Miraflores</p>
+        <p class="caratula-sub">Diseñado por Reusche + Reyna Atelier</p>
+      </div>
+      <p class="caratula-nota">Render del edificio</p>
+    </section>
+
     <section id="edificio" class="seccion">
       <div class="wrap">
         <h2 class="titulo-seccion revelar">El edificio</h2>
@@ -373,7 +384,7 @@
         <div class="anfitriones">
           <div class="revelar">
             <p class="cita">Venimos de la arquitectura, y se nota en los detalles: cada espacio de Casa Pardo está pensado para que descanses, trabajes y disfrutes Miraflores como en casa.</p>
-            <p class="calificacion" data-calificacion hidden></p>
+            <p class="calificacion" data-calificacion data-dinamico hidden></p>
           </div>
           <ul class="indicadores revelar">
             <li><span class="dato">100 %</span>Índice de respuesta</li>
@@ -384,7 +395,7 @@
         </div>
         <div id="resenas" class="resenas-bloque">
           <h2 class="titulo-seccion revelar">Reseñas</h2>
-          <div class="resenas" data-resenas></div>
+          <div class="resenas" data-resenas data-dinamico></div>
           <div class="resenas-vacio revelar" data-resenas-vacio>
             <p class="cita">Nuestro anuncio es nuevo en Airbnb y aún no tiene reseñas.</p>
             <p>Sé de los primeros en hospedarte y contarnos tu experiencia. Cada reseña aparecerá aquí.</p>
@@ -410,7 +421,7 @@
           <ul class="redes-reserva">
             <li><a class="social-claro" href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
             <li><a class="social-claro" href="https://www.tiktok.com/@casapardo669" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></li>
-            <li data-correo-item hidden><a class="social-claro" data-correo><svg class="icono" aria-hidden="true"><use href="#i-correo"/></svg><span data-correo-texto>Correo</span></a></li>
+            <li data-correo-item hidden><a class="social-claro" data-correo><svg class="icono" aria-hidden="true"><use href="#i-correo"/></svg><span data-correo-texto data-dinamico>Correo</span></a></li>
             <li data-whatsapp-texto hidden><a class="social-claro" data-whatsapp target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>WhatsApp</a></li>
           </ul>
         </div>
@@ -427,9 +438,9 @@
             <label class="campo"><span class="campo-etiqueta">Nombre</span><input name="nombre" autocomplete="given-name" placeholder="Tu nombre"></label>
           </div>
           <label class="campo"><span class="campo-etiqueta">Comentario</span><textarea name="comentario" rows="3" placeholder="¿Alguna petición especial?"></textarea></label>
-          <button class="btn btn-primario" type="submit" data-solicitud-boton>Ver disponibilidad en Airbnb</button>
-          <p class="solicitud-nota" data-solicitud-nota>Te llevamos a nuestro anuncio de Airbnb con tus fechas listas.</p>
-          <p class="buscador-error" role="alert" hidden></p>
+          <button class="btn btn-primario" type="submit" data-solicitud-boton data-dinamico>Ver disponibilidad en Airbnb</button>
+          <p class="solicitud-nota" data-solicitud-nota data-dinamico>Te llevamos a nuestro anuncio de Airbnb con tus fechas listas.</p>
+          <p class="buscador-error" role="alert" hidden data-dinamico></p>
         </form>
       </div>
     </section>
@@ -465,8 +476,8 @@
   <!-- Barra de reserva fija (celular) -->
   <div class="barra-reserva" aria-hidden="true">
     <div class="barra-info">
-      <span class="barra-precio" data-precio>Casa Pardo · Miraflores</span>
-      <span class="barra-sub" data-calificacion-corta>Av. José Pardo 669</span>
+      <span class="barra-precio" data-precio data-dinamico>Casa Pardo · Miraflores</span>
+      <span class="barra-sub" data-calificacion-corta data-dinamico>Av. José Pardo 669</span>
     </div>
     <a href="https://www.airbnb.com.pe/rooms/1820381652735442313" class="btn btn-primario" target="_blank" rel="noopener" tabindex="-1">Reserva ahora</a>
   </div>
@@ -485,7 +496,7 @@
           <li><a class="social" href="https://www.airbnb.com.pe/rooms/1820381652735442313" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-casa"/></svg>Reserva en Airbnb</a></li>
           <li><a class="social" href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
           <li><a class="social" href="https://www.tiktok.com/@casapardo669" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></li>
-          <li data-correo-item hidden><a class="social" data-correo><svg class="icono" aria-hidden="true"><use href="#i-correo"/></svg><span data-correo-texto>Correo</span></a></li>
+          <li data-correo-item hidden><a class="social" data-correo><svg class="icono" aria-hidden="true"><use href="#i-correo"/></svg><span data-correo-texto data-dinamico>Correo</span></a></li>
         </ul>
       </div>
       <p>© <span id="year"></span> Casa Pardo 669</p>
@@ -497,8 +508,9 @@
     <button class="visor-nav visor-prev" type="button" aria-label="Foto anterior">‹</button>
     <img alt="">
     <button class="visor-nav visor-next" type="button" aria-label="Foto siguiente">›</button>
-    <p class="visor-pie"></p>
+    <p class="visor-pie" data-dinamico></p>
   </dialog>
-  <script src="script.js?v=10"></script>
+  <script src="i18n.js?v=11"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
