@@ -135,8 +135,7 @@ const pintarDatos = () => {
   const wa = c.whatsapp ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(c.mensajeWhatsapp)}` : '';
   document.querySelectorAll('[data-directo]').forEach((a) => { if (wa) a.href = wa; });
   document.querySelectorAll('[data-directo-nota]').forEach((el) => {
-    el.textContent = wa ? tx('Reserva directo escribiéndonos por WhatsApp.', 'Book direct by messaging us on WhatsApp.')
-      : tx('Reserva directo escribiéndonos por Instagram.', 'Book direct by messaging us on Instagram.');
+    el.textContent = wa ? tx('Escríbenos por WhatsApp', 'Message us on WhatsApp') : tx('Escríbenos por Instagram', 'Message us on Instagram');
   });
   document.querySelectorAll('[data-preguntas]').forEach((a) => {
     if (wa) { a.href = wa; a.target = '_blank'; a.rel = 'noopener'; }

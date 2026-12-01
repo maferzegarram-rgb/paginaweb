@@ -168,6 +168,7 @@ const TRADUCCIONES = {
   'Elige la opción que prefieras.': 'Choose the option you prefer.',
   'Reservar en Airbnb': 'Book on Airbnb',
   'Reservar directo': 'Book direct',
+  'Pago seguro con la protección de Airbnb': 'Secure payment with Airbnb protection',
   '¿Preguntas?': 'Questions?',
   'Un edificio pensado para vivir Miraflores': 'A building designed for living Miraflores',
   'Render del edificio': 'Building rendering',
