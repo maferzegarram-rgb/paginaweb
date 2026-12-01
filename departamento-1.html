@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Departamento Uno · Casa Pardo</title>
+  <meta name="description" content="Departamento Uno de Casa Pardo, en Miraflores, Lima.">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo" aria-label="Casa Pardo, inicio">CASA<br>PARDO</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav id="menu" class="menu">
+        <a href="index.html#departamentos">Departamentos</a>
+        <a href="index.html#resenas">Reseñas</a>
+        <a href="index.html#preguntas">Preguntas</a>
+        <a href="index.html#contacto">Contacto</a>
+        <span class="idioma"><strong>ES</strong> | <span title="Próximamente">EN</span></span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Cambia AIRBNB_URL por el enlace real del anuncio (aparece 2 veces en esta página) -->
+    <section class="hero hero-depa" style="--foto: url('img/depa-1.jpg')">
+      <div class="hero-overlay"></div>
+      <div class="wrap hero-contenido">
+        <p class="etiqueta">Miraflores · Lima</p>
+        <h1>Departamento Uno</h1>
+        <p class="hero-texto">Luminoso, con vista al parque y cocina equipada.</p>
+        <div class="acciones">
+          <a href="AIRBNB_URL" class="btn btn-primario" target="_blank" rel="noopener">Reserva ahora</a>
+          <a href="#galeria" class="btn btn-secundario">Ver galería</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="franja">
+      <ul class="wrap datos">
+        <li><svg class="icono"><use href="#i-huespedes"/></svg>4 huéspedes</li>
+        <li><svg class="icono"><use href="#i-cama"/></svg>2 dormitorios</li>
+        <li><svg class="icono"><use href="#i-ducha"/></svg>2 baños</li>
+        <li><svg class="icono"><use href="#i-ubicacion"/></svg>Miraflores</li>
+        <li><svg class="icono"><use href="#i-wifi"/></svg>Wifi</li>
+      </ul>
+    </section>
+
+    <section class="seccion wrap angosto">
+      <h2 class="titulo-seccion">El departamento</h2>
+      <p>Un espacio sereno, con luz natural toda la mañana, madera cálida y plantas. La sala se abre al balcón con vista al parque y la cocina tiene todo para que cocines como en casa.</p>
+      <p>Los dormitorios tienen ropa de cama de algodón y cortinas que oscurecen. Ideal para familias o amigos que buscan tranquilidad sin alejarse de todo.</p>
+    </section>
+
+    <!-- GALERÍA: coloca tus fotos en img/ y cambia los nombres -->
+    <section id="galeria" class="seccion wrap">
+      <h2 class="titulo-seccion">Galería</h2>
+      <div class="galeria">
+        <div class="foto grande" style="--foto: url('img/depa-1-sala.jpg')"></div>
+        <div class="foto" style="--foto: url('img/depa-1-cocina.jpg')"></div>
+        <div class="foto" style="--foto: url('img/depa-1-dormitorio.jpg')"></div>
+        <div class="foto" style="--foto: url('img/depa-1-bano.jpg')"></div>
+        <div class="foto" style="--foto: url('img/depa-1-balcon.jpg')"></div>
+      </div>
+    </section>
+
+    <section class="seccion fondo-beige">
+      <div class="wrap">
+        <h2 class="titulo-seccion">Servicios</h2>
+        <ul class="servicios">
+          <li><svg class="icono"><use href="#i-wifi"/></svg>Wifi</li>
+          <li><svg class="icono"><use href="#i-tv"/></svg>TV</li>
+          <li><svg class="icono"><use href="#i-piscina"/></svg>Piscina</li>
+          <li><svg class="icono"><use href="#i-gimnasio"/></svg>Gimnasio</li>
+          <li><svg class="icono"><use href="#i-seguridad"/></svg>Seguridad</li>
+          <li><svg class="icono"><use href="#i-lavanderia"/></svg>Lavandería</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion wrap">
+      <h2 class="titulo-seccion">Ubicación</h2>
+      <p>En el corazón de Miraflores, cerca de parques, cafés y del malecón. La dirección exacta se comparte al confirmar tu reserva.</p>
+      <iframe class="mapa" title="Mapa de Miraflores" loading="lazy"
+        src="https://maps.google.com/maps?q=Miraflores,Lima,Peru&z=14&output=embed"></iframe>
+    </section>
+
+    <section class="seccion cta fondo-beige">
+      <div class="wrap angosto centrado">
+        <h2>Te esperamos en Casa Pardo</h2>
+        <a href="AIRBNB_URL" class="btn btn-primario" target="_blank" rel="noopener">Reserva ahora</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="logo">CASA<br>PARDO</span>
+      <p>Miraflores, Lima · Perú</p>
+      <p>© <span id="year"></span> Casa Pardo</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

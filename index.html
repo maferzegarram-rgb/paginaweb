@@ -3,57 +3,162 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi Página</title>
+  <title>Casa Pardo · Alojamiento boutique en Lima</title>
+  <meta name="description" content="Tres departamentos en Miraflores, Lima, con una misma forma de recibir.">
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a href="#" class="logo">Mi Página</a>
-      <nav>
-        <a href="#servicios">Servicios</a>
-        <a href="#nosotros">Nosotros</a>
+      <a href="index.html" class="logo" aria-label="Casa Pardo, inicio">CASA<br>PARDO</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav id="menu" class="menu">
+        <a href="#departamentos">Departamentos</a>
+        <a href="#resenas">Reseñas</a>
+        <a href="#preguntas">Preguntas</a>
         <a href="#contacto">Contacto</a>
+        <span class="idioma"><strong>ES</strong> | <span title="Próximamente">EN</span></span>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <!-- HERO: coloca tu foto en img/hero.jpg -->
+    <section class="hero" style="--foto: url('img/hero.jpg')">
+      <div class="hero-overlay"></div>
+      <div class="wrap hero-contenido">
+        <p class="etiqueta">Alojamiento boutique en Lima</p>
+        <h1>Tu hogar en el corazón de Miraflores</h1>
+        <p class="hero-texto">Tres departamentos con una misma forma de recibir: luz natural, orden y todo pensado para que llegues y te sientas en casa.</p>
+        <div class="acciones">
+          <a href="#departamentos" class="btn btn-primario">Reserva ahora</a>
+          <a href="#departamentos" class="btn btn-secundario">Ver departamentos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRANJA DE DATOS -->
+    <section class="franja">
+      <ul class="wrap datos">
+        <li><svg class="icono"><use href="#i-ubicacion"/></svg>Miraflores</li>
+        <li><svg class="icono"><use href="#i-wifi"/></svg>Wifi</li>
+        <li><svg class="icono"><use href="#i-seguridad"/></svg>Seguridad</li>
+        <li><svg class="icono"><use href="#i-lavanderia"/></svg>Lavandería</li>
+      </ul>
+    </section>
+
+    <!-- DEPARTAMENTOS -->
+    <section id="departamentos" class="seccion wrap">
+      <h2 class="titulo-seccion">Los departamentos</h2>
+      <div class="tarjetas">
+        <a class="tarjeta" href="departamento-1.html">
+          <div class="foto" style="--foto: url('img/depa-1.jpg')"></div>
+          <div class="tarjeta-cuerpo">
+            <h3>Departamento Uno</h3>
+            <p>Luminoso, con vista al parque y cocina equipada.</p>
+            <ul class="mini-datos">
+              <li><svg class="icono"><use href="#i-huespedes"/></svg>4</li>
+              <li><svg class="icono"><use href="#i-cama"/></svg>2</li>
+              <li><svg class="icono"><use href="#i-ducha"/></svg>2</li>
+            </ul>
+            <span class="enlace">Ver departamento</span>
+          </div>
+        </a>
+        <a class="tarjeta" href="departamento-2.html">
+          <div class="foto" style="--foto: url('img/depa-2.jpg')"></div>
+          <div class="tarjeta-cuerpo">
+            <h3>Departamento Dos</h3>
+            <p>Ideal para parejas, a pasos del malecón.</p>
+            <ul class="mini-datos">
+              <li><svg class="icono"><use href="#i-huespedes"/></svg>2</li>
+              <li><svg class="icono"><use href="#i-cama"/></svg>1</li>
+              <li><svg class="icono"><use href="#i-ducha"/></svg>1</li>
+            </ul>
+            <span class="enlace">Ver departamento</span>
+          </div>
+        </a>
+        <a class="tarjeta" href="departamento-3.html">
+          <div class="foto" style="--foto: url('img/depa-3.jpg')"></div>
+          <div class="tarjeta-cuerpo">
+            <h3>Departamento Tres</h3>
+            <p>Amplio, con piscina y gimnasio en el edificio.</p>
+            <ul class="mini-datos">
+              <li><svg class="icono"><use href="#i-huespedes"/></svg>6</li>
+              <li><svg class="icono"><use href="#i-cama"/></svg>3</li>
+              <li><svg class="icono"><use href="#i-ducha"/></svg>2</li>
+            </ul>
+            <span class="enlace">Ver departamento</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section id="resenas" class="seccion fondo-beige">
       <div class="wrap">
-        <h1>Bienvenido a mi primera página web</h1>
-        <p>Hecha con HTML, CSS y JavaScript. Edítala en VS Code y ve los cambios al instante.</p>
-        <a href="#contacto" class="btn">Escríbeme</a>
+        <h2 class="titulo-seccion">Reseñas</h2>
+        <div class="resenas">
+          <figure class="resena">
+            <blockquote>“Todo impecable y muy bien ubicado. Se siente como llegar a casa.”</blockquote>
+            <figcaption>Lucía · Buenos Aires</figcaption>
+          </figure>
+          <figure class="resena">
+            <blockquote>“Atención cercana y el departamento tal cual las fotos. Volveremos.”</blockquote>
+            <figcaption>Mark · Toronto</figcaption>
+          </figure>
+          <figure class="resena">
+            <blockquote>“Tranquilo, luminoso y a pocos minutos del malecón.”</blockquote>
+            <figcaption>Andrea · Santiago</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section id="servicios" class="wrap">
-      <h2>Servicios</h2>
-      <div class="grid">
-        <article class="card"><h3>Consultoría</h3><p>Describe aquí tu primer servicio.</p></article>
-        <article class="card"><h3>Análisis</h3><p>Describe aquí tu segundo servicio.</p></article>
-        <article class="card"><h3>Reportes</h3><p>Describe aquí tu tercer servicio.</p></article>
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="seccion wrap angosto">
+      <h2 class="titulo-seccion">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿A qué hora es el check-in y el check-out?</summary>
+        <p>El check-in es desde las 3:00 p. m. y el check-out hasta las 11:00 a. m. Si necesitas otro horario, escríbenos.</p>
+      </details>
+      <details>
+        <summary>¿Cómo reservo?</summary>
+        <p>Cada departamento tiene su botón "Reserva ahora", que te lleva a su anuncio en Airbnb.</p>
+      </details>
+      <details>
+        <summary>¿Hay estacionamiento?</summary>
+        <p>Depende del departamento. Lo encontrarás en la sección de servicios de cada uno.</p>
+      </details>
+      <details>
+        <summary>¿Qué tan lejos está del malecón?</summary>
+        <p>Entre cinco y diez minutos caminando, según el departamento.</p>
+      </details>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="seccion fondo-beige">
+      <div class="wrap angosto">
+        <h2 class="titulo-seccion">Contacto</h2>
+        <p>Cuéntanos tus fechas y te ayudamos a elegir el departamento ideal.</p>
+        <form id="form" class="form">
+          <label>Nombre<input name="nombre" required></label>
+          <label>Correo<input name="correo" type="email" required></label>
+          <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+          <button class="btn btn-primario" type="submit">Enviar</button>
+          <p id="ok" class="ok" hidden>Gracias. Te responderemos pronto.</p>
+        </form>
       </div>
-    </section>
-
-    <section id="nosotros" class="wrap">
-      <h2>Nosotros</h2>
-      <p>Cuenta brevemente quién eres, qué haces y por qué te deberían elegir.</p>
-    </section>
-
-    <section id="contacto" class="wrap">
-      <h2>Contacto</h2>
-      <form id="form" class="form">
-        <input name="nombre" placeholder="Tu nombre" required>
-        <input name="correo" type="email" placeholder="Tu correo" required>
-        <textarea name="mensaje" rows="4" placeholder="Tu mensaje" required></textarea>
-        <button class="btn" type="submit">Enviar</button>
-        <p id="ok" class="ok" hidden>¡Gracias! Mensaje recibido (demo, no se envía a ningún lado).</p>
-      </form>
     </section>
   </main>
 
-  <footer class="wrap footer">© <span id="year"></span> Mi Página</footer>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="logo">CASA<br>PARDO</span>
+      <p>Miraflores, Lima · Perú</p>
+      <p>© <span id="year"></span> Casa Pardo</p>
+    </div>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
