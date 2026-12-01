@@ -473,3 +473,23 @@ body.con-barra { padding-bottom: 76px; }
 .caratula-sub { margin: 0; font: var(--text-pequeno) var(--font-sans); }
 .caratula-nota { position: absolute; z-index: 1; right: var(--space-4); bottom: var(--space-2); margin: 0; font: 400 11px/16px var(--font-sans); opacity: .8; }
 @media (min-width: 900px) { .caratula img { object-position: 60% center; } .caratula { min-height: 72vh; } .caratula-titulo { font: 400 var(--text-display) var(--font-display); } }
+
+/* ---------- Ajustes para iPhone ---------- */
+/* Franja de datos: cuadrícula pareja */
+.datos { grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-4); justify-items: stretch; }
+.datos li { justify-content: flex-start; align-items: center; font: var(--text-pequeno) var(--font-sans); line-height: 20px; }
+.datos .icono { width: 24px; height: 24px; }
+@media (min-width: 720px) {
+  .datos { grid-template-columns: repeat(4, 1fr); gap: var(--space-8) 0; }
+  .datos li { justify-content: center; font: var(--text-cuerpo) var(--font-sans); }
+  .datos li + li { border-left: 0; }
+  .datos li:not(:nth-child(4n + 1)) { border-left: 1px solid var(--taupe); }
+}
+/* Safari en iPhone: el campo de fecha no debe salirse de su tarjeta */
+.campo input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; text-align: left; }
+.campo input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+/* Títulos de sección más compactos en celular */
+@media (max-width: 719px) {
+  .titulo-seccion { font-size: 21px; line-height: 28px; letter-spacing: .06em; gap: var(--space-2); }
+  .titulo-seccion::before, .titulo-seccion::after { flex-basis: 24px; }
+}
