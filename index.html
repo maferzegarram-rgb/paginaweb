@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Página</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#" class="logo">Mi Página</a>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Bienvenido a mi primera página web</h1>
+        <p>Hecha con HTML, CSS y JavaScript. Edítala en VS Code y ve los cambios al instante.</p>
+        <a href="#contacto" class="btn">Escríbeme</a>
+      </div>
+    </section>
+
+    <section id="servicios" class="wrap">
+      <h2>Servicios</h2>
+      <div class="grid">
+        <article class="card"><h3>Consultoría</h3><p>Describe aquí tu primer servicio.</p></article>
+        <article class="card"><h3>Análisis</h3><p>Describe aquí tu segundo servicio.</p></article>
+        <article class="card"><h3>Reportes</h3><p>Describe aquí tu tercer servicio.</p></article>
+      </div>
+    </section>
+
+    <section id="nosotros" class="wrap">
+      <h2>Nosotros</h2>
+      <p>Cuenta brevemente quién eres, qué haces y por qué te deberían elegir.</p>
+    </section>
+
+    <section id="contacto" class="wrap">
+      <h2>Contacto</h2>
+      <form id="form" class="form">
+        <input name="nombre" placeholder="Tu nombre" required>
+        <input name="correo" type="email" placeholder="Tu correo" required>
+        <textarea name="mensaje" rows="4" placeholder="Tu mensaje" required></textarea>
+        <button class="btn" type="submit">Enviar</button>
+        <p id="ok" class="ok" hidden>¡Gracias! Mensaje recibido (demo, no se envía a ningún lado).</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap footer">© <span id="year"></span> Mi Página</footer>
+  <script src="script.js"></script>
+</body>
+</html>
