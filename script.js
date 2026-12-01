@@ -9,6 +9,11 @@ const CASA_PARDO = {
   calificacion: '',    // tu nota de Airbnb, ej: '4.95'
   numeroResenas: '',   // ej: '38'
   airbnb: 'https://www.airbnb.com.pe/rooms/1820381652735442313',
+  correo: '',          // tu correo de contacto, ej: 'casapardo669@gmail.com'
+  // Reseñas: copia aquí las de Airbnb cuando lleguen. Ejemplo:
+  // { texto: 'Todo impecable y muy bien ubicado.', nombre: 'Lucía', detalle: 'Diciembre de 2026' },
+  resenas: [
+  ],
 };
 
 // Íconos de línea de Casa Pardo (1.5px, sin relleno). Se usan así:
@@ -36,6 +41,8 @@ const ICONOS = {
   calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   comedor: '<path d="M4 10h16M6 10v9M18 10v9M9 10V6h6v4"/><path d="M2 14h3M19 14h3"/>',
   limpieza: '<path d="M9 8h5l1 3v9.5H8V11l1-3z"/><path d="M10 8V5h3l3-1.5M8 14h7"/>',
+  sala: '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2.5 13a1.5 1.5 0 0 1 3 0v2h13v-2a1.5 1.5 0 0 1 3 0v5h-19v-5zM5 18v2M19 18v2"/>',
+  correo: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
 };
 document.documentElement.classList.add('js');
@@ -120,6 +127,17 @@ if (visor && visor.showModal) {
     });
     document.querySelectorAll('[data-calificacion-corta]').forEach((el) => { el.textContent = `★ ${c.calificacion}${resenas}`; });
   }
+  if (c.correo) {
+    document.querySelectorAll('[data-correo]').forEach((a) => { a.href = `mailto:${c.correo}`; });
+    document.querySelectorAll('[data-correo-texto]').forEach((el) => { el.textContent = c.correo; });
+    document.querySelectorAll('[data-correo-item]').forEach((el) => { el.hidden = false; });
+  }
+  const cont = document.querySelector('[data-resenas]');
+  if (cont && c.resenas.length) {
+    const esc = (t) => String(t).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+    cont.innerHTML = c.resenas.map((r) => `<figure class="resena"><blockquote>“${esc(r.texto)}”</blockquote><figcaption>${esc(r.nombre)}${r.detalle ? ' · ' + esc(r.detalle) : ''}</figcaption></figure>`).join('');
+    const vacio = document.querySelector('[data-resenas-vacio]'); if (vacio) vacio.hidden = true;
+  }
   if (c.precioDesde) {
     document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = `Desde ${c.precioDesde} / noche`; });
   }
@@ -167,24 +185,6 @@ document.querySelectorAll('[data-filtrable]').forEach((galeria) => {
   }));
   filtrar('destacadas');
 });
-
-// Portada: fotos que se alternan (se detiene si el usuario prefiere menos movimiento)
-(() => {
-  const carrusel = document.querySelector('[data-carrusel]');
-  if (!carrusel) return;
-  const slides = [...carrusel.querySelectorAll('.hero-slide')];
-  const puntos = [...document.querySelectorAll('.puntos button')];
-  let actual = 0; let timer;
-  const ir = (i) => {
-    actual = (i + slides.length) % slides.length;
-    slides.forEach((s, k) => s.classList.toggle('activa', k === actual));
-    puntos.forEach((p, k) => p.toggleAttribute('aria-current', k === actual));
-  };
-  const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const iniciar = () => { if (!reducir) { clearInterval(timer); timer = setInterval(() => ir(actual + 1), 6000); } };
-  puntos.forEach((p, k) => p.addEventListener('click', () => { ir(k); iniciar(); }));
-  iniciar();
-})();
 
 // Reserva: el buscador y la solicitud llevan a Airbnb con las fechas (o a WhatsApp si está configurado)
 (() => {

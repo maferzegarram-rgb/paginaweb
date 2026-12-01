@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Casa Pardo 669 · Departamento en Miraflores, Lima</title>
-  <meta name="description" content="Departamento de 2 dormitorios en Av. José Pardo 669, Miraflores, con aire acondicionado en los cuartos, balcón privado, piscina en la azotea con vista al mar, gimnasio y coworking.">
+  <meta name="description" content="Departamento de 2 dormitorios en Av. José Pardo 669, Miraflores, con aire acondicionado portátil en los cuartos, balcón privado, piscina en la azotea con vista al mar, gimnasio y coworking.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" as="image" href="img/hero.webp" media="(min-width: 720px)">
   <link rel="preload" as="image" href="img/hero-movil.webp" media="(max-width: 719px)">
-  <link rel="stylesheet" href="tokens.css?v=8">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="tokens.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -23,6 +23,7 @@
         <a href="#edificio">El edificio</a>
         <a href="#ubicacion">Ubicación</a>
         <a href="#barrio">Tu Miraflores</a>
+        <a href="#resenas">Reseñas</a>
         <a href="#contacto">Reservar</a>
         <span class="redes-nav">
           <a href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener" aria-label="Instagram de Casa Pardo"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg><span class="solo-movil">Instagram</span></a>
@@ -36,40 +37,20 @@
   <main id="contenido">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-foto" data-carrusel>
-        <picture class="hero-slide activa">
-          <source media="(max-width: 719px)" srcset="img/hero-movil.webp">
-          <img src="img/hero.webp" alt="Sala luminosa de Casa Pardo con sofá crema y ventanal hacia Miraflores" width="2000" height="1500" fetchpriority="high">
-        </picture>
-        <picture class="hero-slide">
-          <source media="(max-width: 719px)" srcset="img/fotos/grande/sala-6.webp">
-          <img src="img/fotos/grande/piscina-4.webp" alt="Camastros junto a la piscina de la azotea" width="1600" height="1200" loading="lazy">
-        </picture>
-        <picture class="hero-slide">
-          <source media="(max-width: 719px)" srcset="img/fotos/grande/habitacion-2-1.webp">
-          <img src="img/fotos/grande/sala-4.webp" alt="Sala amplia con ventanal hacia Miraflores" width="1600" height="1200" loading="lazy">
-        </picture>
-        <picture class="hero-slide">
-          <source media="(max-width: 719px)" srcset="img/fotos/grande/piscina-6.webp">
-          <img src="img/fotos/grande/piscina-8.webp" alt="Piscina iluminada de noche con vista a la ciudad" width="1600" height="1200" loading="lazy">
-        </picture>
-      </div>
+      <picture class="hero-foto">
+        <source media="(max-width: 719px)" srcset="img/hero-movil.webp">
+        <img src="img/hero.webp" alt="Sala luminosa de Casa Pardo con sofá crema y ventanal hacia Miraflores" width="2000" height="1500" fetchpriority="high">
+      </picture>
       <div class="hero-overlay"></div>
       <div class="wrap hero-contenido">
         <p class="etiqueta">Av. José Pardo 669 · Miraflores</p>
         <h1>Tu hogar en el corazón de Miraflores</h1>
-        <p class="hero-texto">Un departamento sereno y luminoso, con aire acondicionado en los cuartos, balcón privado y piscina en la azotea con vista al mar. Todo pensado para que llegues y te sientas en casa.</p>
+        <p class="hero-texto">Un departamento sereno y luminoso, con aire acondicionado portátil en los cuartos, balcón privado y piscina en la azotea con vista al mar. Todo pensado para que llegues y te sientas en casa.</p>
         <div class="acciones">
           <a href="https://www.airbnb.com.pe/rooms/1820381652735442313" class="btn btn-primario" target="_blank" rel="noopener">Reserva ahora</a>
           <a href="#galeria" class="btn btn-secundario">Ver fotos</a>
         </div>
         <p class="hero-calificacion" data-calificacion hidden></p>
-        <div class="puntos" role="group" aria-label="Fotos de portada">
-          <button type="button" aria-label="Foto 1" aria-current="true"></button>
-          <button type="button" aria-label="Foto 2"></button>
-          <button type="button" aria-label="Foto 3"></button>
-          <button type="button" aria-label="Foto 4"></button>
-        </div>
       </div>
     </section>
 
@@ -117,12 +98,12 @@
           <span class="ambiente-nombre">Dormitorio 2</span><span class="ambiente-sub">Cama king</span>
         </a>
         <a class="ambiente revelar" href="#galeria" data-ir-filtro="sala">
-          <img class="foto" src="img/fotos/sala-1.webp" alt="Sala y comedor" width="720" height="540" loading="lazy">
-          <span class="ambiente-nombre">Sala y comedor</span><span class="ambiente-sub">Smart TV y mesa para 4</span>
+          <img class="foto" src="img/fotos/sala-1.webp" alt="Sala" width="720" height="540" loading="lazy">
+          <span class="ambiente-nombre">Sala</span><span class="ambiente-sub">Sofá amplio y Smart TV</span>
         </a>
-        <a class="ambiente revelar" href="#galeria" data-ir-filtro="balcon">
-          <img class="foto" src="img/fotos/balcon-2.webp" alt="Balcón privado" width="720" height="1280" loading="lazy">
-          <span class="ambiente-nombre">Balcón privado</span><span class="ambiente-sub">Vista a la ciudad</span>
+        <a class="ambiente revelar" href="#galeria" data-ir-filtro="cocina">
+          <img class="foto" src="img/fotos/cocina-completa-1.webp" alt="Cocina y comedor" width="720" height="960" loading="lazy">
+          <span class="ambiente-nombre">Cocina y comedor</span><span class="ambiente-sub">Cocina equipada y mesa para 4</span>
         </a>
       </div>
       <div class="depa">
@@ -131,8 +112,8 @@
           <p class="revelar">Dos dormitorios, el 1 con cama queen y el 2 con cama king, con almohadas y mantas adicionales, cortinas opacas y espacio para guardar tu ropa. Dos baños completos con agua caliente, secadora de pelo, champú, acondicionador y jabón. Además, cocina equipada, comedor, balcón privado, zona de trabajo y clóset de lavado con lavaseca. Ideal para familias, parejas o amigos que buscan tranquilidad sin alejarse de todo.</p>
           <dl class="ficha revelar">
             <div><dt>Dormitorios</dt><dd>Dormitorio 1 con cama queen y dormitorio 2 (principal) con cama king</dd></div>
-            <div><dt>Baños</dt><dd>2 completos, con secadora de pelo y amenities</dd></div>
-            <div><dt>Clima</dt><dd>Aire acondicionado en los cuartos. Pronto, equipos nuevos con calefacción.</dd></div>
+            <div><dt>Baños</dt><dd>2 completos, con secadora de pelo y artículos de aseo</dd></div>
+            <div><dt>Clima</dt><dd>Aire acondicionado portátil en los cuartos. Pronto, equipos nuevos con calefacción.</dd></div>
             <div><dt>Ambientes</dt><dd>Sala-comedor, cocina equipada y balcón privado</dd></div>
             <div><dt>Lavandería</dt><dd>Clóset de lavado con lavaseca</dd></div>
             <div><dt>Capacidad</dt><dd>Hasta 4 huéspedes</dd></div>
@@ -149,7 +130,7 @@
           </div>
           <div class="tarjeta-flotante tf-abajo">
             <svg class="icono" aria-hidden="true"><use href="#i-aire"/></svg>
-            <p><strong>Confort</strong>Aire acondicionado en los cuartos</p>
+            <p><strong>Confort</strong>Aire acondicionado portátil en los cuartos</p>
           </div>
         </figure>
       </div>
@@ -159,8 +140,8 @@
       <h2 class="titulo-seccion revelar">Recorrido por ambientes</h2>
       <div class="pestanas" role="tablist" aria-label="Filtrar fotos por ambiente">
           <button type="button" role="tab" class="pestana" data-filtro="destacadas" aria-selected="true">Destacadas</button>
-          <button type="button" role="tab" class="pestana" data-filtro="sala" aria-selected="false">Sala y comedor</button>
-          <button type="button" role="tab" class="pestana" data-filtro="cocina" aria-selected="false">Cocina</button>
+          <button type="button" role="tab" class="pestana" data-filtro="sala" aria-selected="false">Sala</button>
+          <button type="button" role="tab" class="pestana" data-filtro="cocina" aria-selected="false">Cocina y comedor</button>
           <button type="button" role="tab" class="pestana" data-filtro="dorm1" aria-selected="false">Dormitorio 1</button>
           <button type="button" role="tab" class="pestana" data-filtro="dorm2" aria-selected="false">Dormitorio 2</button>
           <button type="button" role="tab" class="pestana" data-filtro="banos" aria-selected="false">Baños</button>
@@ -172,11 +153,11 @@
         <figure data-cat="sala"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/sala-2.webp" data-full="img/fotos/grande/sala-2.webp" alt="Sala con la pared de listones iluminada en luz cálida" width="720" height="960" loading="lazy"></button></figure>
         <figure data-cat="sala"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/sala-4.webp" data-full="img/fotos/grande/sala-4.webp" alt="Vista amplia de la sala y el ventanal" width="720" height="540" loading="lazy"></button></figure>
         <figure data-cat="destacadas sala"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/sala-6.webp" data-full="img/fotos/grande/sala-6.webp" alt="Sala con Smart TV y luz cálida" width="720" height="960" loading="lazy"></button></figure>
-        <figure data-cat="destacadas cocina sala"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/cocina-completa-1.webp" data-full="img/fotos/grande/cocina-completa-1.webp" alt="Sala-comedor junto a la cocina equipada" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="destacadas cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/cocina-completa-1.webp" data-full="img/fotos/grande/cocina-completa-1.webp" alt="Sala-comedor junto a la cocina equipada" width="720" height="960" loading="lazy"></button></figure>
         <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/cocina-completa-2.webp" data-full="img/fotos/grande/cocina-completa-2.webp" alt="Cocina con cafetera, licuadora, hervidor y copas" width="720" height="1280" loading="lazy"></button></figure>
         <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/cocina-completa-4.webp" data-full="img/fotos/grande/cocina-completa-4.webp" alt="Cocina y sala-comedor con vista a la ciudad" width="720" height="960" loading="lazy"></button></figure>
-        <figure data-cat="sala"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/comedor-2.webp" data-full="img/fotos/grande/comedor-2.webp" alt="Comedor para cuatro personas" width="720" height="960" loading="lazy"></button></figure>
-        <figure data-cat="sala"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/comedor-3.webp" data-full="img/fotos/grande/comedor-3.webp" alt="Detalle de bienvenida en la mesa del comedor" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/comedor-2.webp" data-full="img/fotos/grande/comedor-2.webp" alt="Comedor para cuatro personas" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/comedor-3.webp" data-full="img/fotos/grande/comedor-3.webp" alt="Detalle de bienvenida en la mesa del comedor" width="720" height="960" loading="lazy"></button></figure>
         <figure data-cat="destacadas dorm1"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/habitacion-1-1.webp" data-full="img/fotos/grande/habitacion-1-1.webp" alt="Dormitorio 1 con cama queen y cabecera tapizada" width="720" height="960" loading="lazy"></button></figure>
         <figure data-cat="dorm1"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/habitacion-1-2.webp" data-full="img/fotos/grande/habitacion-1-2.webp" alt="Dormitorio 1: cama queen con toallas y cojines tierra" width="720" height="960" loading="lazy"></button></figure>
         <figure data-cat="dorm1"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/habitacion-1-4.webp" data-full="img/fotos/grande/habitacion-1-4.webp" alt="Dormitorio 1 con televisor" width="720" height="960" loading="lazy"></button></figure>
@@ -212,6 +193,20 @@
         <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/area-de-lavado-1.webp" data-full="img/fotos/grande/area-de-lavado-1.webp" alt="Clóset de lavado con lavaseca" width="720" height="960" loading="lazy"></button></figure>
       </div>
       <p class="galeria-nota">42 fotos · toca una para verla en grande</p>
+    
+      <!-- VIDEO: cuando tengas el video, súbelo como video/casa-pardo.mp4 y cambia este bloque por:
+           <video class="video-marco" controls preload="none" poster="img/fotos/grande/piscina-4.webp" src="video/casa-pardo.mp4"></video> -->
+      <div class="video-bloque revelar">
+        <h3 class="subtitulo">Casa Pardo en video</h3>
+        <div class="video-marco video-pendiente">
+          <img src="img/fotos/grande/piscina-4.webp" alt="" width="1600" height="1200" loading="lazy">
+          <div class="video-capa">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z"/></svg></span>
+            <p>Video del recorrido próximamente</p>
+            <a href="https://www.tiktok.com/@casapardo669" target="_blank" rel="noopener">Mientras tanto, míranos en TikTok</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="seccion fondo-beige">
@@ -219,14 +214,15 @@
         <h2 class="titulo-seccion revelar">Servicios</h2>
         <div class="servicios-wrap">
         <ul class="servicios">
-          <li><svg class="icono" aria-hidden="true"><use href="#i-aire"/></svg>Aire acondicionado</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-aire"/></svg>Aire acondicionado portátil</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-wifi"/></svg>Wifi</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-sala"/></svg>Sala</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-coworking"/></svg>Zona de trabajo</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-tv"/></svg>Smart TV</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-cocina"/></svg>Cocina equipada</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-comedor"/></svg>Comedor</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-lavanderia"/></svg>Lavaseca</li>
-          <li><svg class="icono" aria-hidden="true"><use href="#i-limpieza"/></svg>Clóset de lavado</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-limpieza"/></svg>Área de limpieza</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-balcon"/></svg>Balcón privado</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-teclado"/></svg>Llegada autónoma</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-piscina"/></svg>Piscina</li>
@@ -288,6 +284,8 @@
             <ul><li>Piscina con vista al mar</li><li>Zona de picnic</li><li>Terraza común</li><li>Zona de parrilla</li><li>Lavandería</li></ul>
           </div>
         </div>
+        <!-- Para marcar un área que se usa con reserva, agrega class="con-reserva" a su <li> -->
+        <p class="nota-reserva revelar">Algunas áreas comunes se usan con reserva previa, según las normas del edificio. Escríbenos y te ayudamos a reservarlas para tus fechas.</p>
       </div>
     </section>
 
@@ -384,6 +382,14 @@
             <li><span class="dato">Nuevo</span>Sé de los primeros en hospedarte</li>
           </ul>
         </div>
+        <div id="resenas" class="resenas-bloque">
+          <h2 class="titulo-seccion revelar">Reseñas</h2>
+          <div class="resenas" data-resenas></div>
+          <div class="resenas-vacio revelar" data-resenas-vacio>
+            <p class="cita">Nuestro anuncio es nuevo en Airbnb y aún no tiene reseñas.</p>
+            <p>Sé de los primeros en hospedarte y contarnos tu experiencia. Cada reseña aparecerá aquí.</p>
+          </div>
+        </div>
         <div class="centrado cta-resenas">
           <a href="https://www.airbnb.com.pe/rooms/1820381652735442313" class="btn btn-primario" target="_blank" rel="noopener">Reserva ahora</a>
         </div>
@@ -404,6 +410,7 @@
           <ul class="redes-reserva">
             <li><a class="social-claro" href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
             <li><a class="social-claro" href="https://www.tiktok.com/@casapardo669" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></li>
+            <li data-correo-item hidden><a class="social-claro" data-correo><svg class="icono" aria-hidden="true"><use href="#i-correo"/></svg><span data-correo-texto>Correo</span></a></li>
             <li data-whatsapp-texto hidden><a class="social-claro" data-whatsapp target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>WhatsApp</a></li>
           </ul>
         </div>
@@ -440,7 +447,7 @@
       </details>
       <details>
         <summary>¿El departamento tiene aire acondicionado?</summary>
-        <p>Sí, los cuartos tienen aire acondicionado. Muy pronto instalaremos equipos nuevos, más potentes y con calefacción para el invierno limeño.</p>
+        <p>Sí, los dos dormitorios tienen aire acondicionado portátil. Muy pronto instalaremos equipos nuevos, más potentes y con calefacción para el invierno limeño.</p>
       </details>
       <details>
         <summary>¿Puedo usar la piscina, la parrilla y el gimnasio?</summary>
@@ -478,6 +485,7 @@
           <li><a class="social" href="https://www.airbnb.com.pe/rooms/1820381652735442313" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-casa"/></svg>Reserva en Airbnb</a></li>
           <li><a class="social" href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
           <li><a class="social" href="https://www.tiktok.com/@casapardo669" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></li>
+          <li data-correo-item hidden><a class="social" data-correo><svg class="icono" aria-hidden="true"><use href="#i-correo"/></svg><span data-correo-texto>Correo</span></a></li>
         </ul>
       </div>
       <p>© <span id="year"></span> Casa Pardo 669</p>
@@ -491,6 +499,6 @@
     <button class="visor-nav visor-next" type="button" aria-label="Foto siguiente">›</button>
     <p class="visor-pie"></p>
   </dialog>
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

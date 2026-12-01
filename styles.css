@@ -300,11 +300,12 @@ body.con-barra { padding-bottom: 76px; }
   .canales { grid-template-columns: 1fr 1fr; }
   .canales li:first-child { grid-column: 1 / -1; }
 }
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   .menu-btn { display: none; }
   .nav-inner { flex-wrap: nowrap; }
-  .menu, .menu.abierto { display: flex; flex-direction: row; align-items: center; width: auto; padding: 0; gap: var(--space-8); }
+  .menu, .menu.abierto { display: flex; flex-direction: row; align-items: center; width: auto; padding: 0; gap: 24px; }
   .menu a, .idioma { padding: 0; border: 0; white-space: nowrap; }
+  .nav .logo { flex-shrink: 0; margin-right: var(--space-8); }
   .redes-nav { flex-direction: row; gap: var(--space-4); }
   .redes-nav a { padding: 10px 2px; min-height: 44px; }
   .redes-nav .solo-movil { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -401,16 +402,6 @@ body.con-barra { padding-bottom: 76px; }
   .datos li + li { border-left: 1px solid var(--taupe); }
 }
 
-/* Portada con fotos que se alternan */
-.hero-slide, .hero-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-slide { opacity: 0; transition: opacity 1.2s ease; }
-.hero-slide.activa { opacity: 1; }
-.puntos { display: flex; gap: var(--space-2); margin-top: var(--space-8); }
-.puntos button { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
-.puntos button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px;
-  border-radius: 50%; background: rgba(247, 245, 240, .5); transition: background-color .3s, transform .3s; }
-.puntos button[aria-current]::after { background: var(--marfil); transform: scale(1.25); }
-
 /* Tarjetas de ambientes */
 .ambientes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-16); }
 .ambiente { display: flex; flex-direction: column; color: var(--carbon); text-decoration: none; }
@@ -431,4 +422,36 @@ body.con-barra { padding-bottom: 76px; }
   .servicios-wrap .servicios li { flex-direction: row; text-align: left; }
   .servicios-foto { aspect-ratio: 4 / 5; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
+
+/* ================= Ajustes de diciembre ================= */
+/* Tarjetas flotantes siempre dentro de la foto */
+@media (min-width: 720px) {
+  .tf-arriba { top: var(--space-4); left: var(--space-4); }
+  .tf-abajo { bottom: var(--space-4); right: var(--space-4); }
+}
+.tarjeta-flotante { background: rgba(247, 245, 240, .94); }
+
+/* Video */
+.video-bloque { margin-top: var(--space-16); }
+.subtitulo { font: 400 var(--text-titulo-2) var(--font-display); text-align: center; margin-bottom: var(--space-8); }
+.video-marco { position: relative; display: block; width: 100%; max-width: 900px; margin: 0 auto; aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg); overflow: hidden; background: var(--carbon); object-fit: cover; }
+.video-pendiente img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-capa { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: var(--space-4); text-align: center; color: var(--marfil); background: color-mix(in srgb, var(--carbon) 55%, transparent); }
+.video-capa p { margin: 0; font: 400 var(--text-titulo-2) var(--font-display); }
+.video-capa a { color: var(--marfil); font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em; min-height: 44px; display: inline-flex; align-items: center; }
+.video-play { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--marfil); display: flex; align-items: center; justify-content: center; }
+.video-play svg { width: 28px; height: 28px; fill: var(--marfil); margin-left: 4px; }
+
+/* Reseñas */
+.resenas-bloque { margin-top: var(--space-16); }
+.resenas-vacio { max-width: 640px; margin: 0 auto; text-align: center; padding: var(--space-8); border: 1px solid var(--beige-calido); border-radius: var(--radius-lg); }
+.resenas-vacio .cita { max-width: none; margin-bottom: var(--space-2); }
+.resenas-vacio[hidden] { display: none; }
+.resenas:empty { display: none; }
+
+/* Áreas comunes con reserva */
+.nota-reserva { margin: var(--space-8) auto 0; max-width: 60ch; text-align: center; font: var(--text-pequeno) var(--font-sans); }
+.con-reserva::after { content: "Con reserva"; margin-left: var(--space-2); padding: 2px 8px; border-radius: 999px; background: var(--beige-calido);
+  color: var(--carbon); font: 600 10px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .1em; vertical-align: middle; }
