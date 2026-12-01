@@ -600,3 +600,35 @@ body.con-barra { padding-bottom: 76px; }
   .mapa-filtros .pestana { flex: none; }
   .mapa { height: 360px; }
 }
+
+/* ---------- Ubicación al estilo del brochure ---------- */
+.ubicacion-texto { margin: 0; }
+.mapa-leyenda-filtros { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0; }
+.leyenda-item { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 4px 8px 4px 4px; border: 1px solid transparent; border-radius: 999px;
+  background: none; color: var(--carbon); font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .1em; text-align: left; cursor: pointer; }
+.leyenda-icono { flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: var(--marron-profundo); color: var(--marfil); }
+.leyenda-icono .icono { width: 18px; height: 18px; }
+.leyenda-item:hover { border-color: var(--taupe); }
+.leyenda-item[aria-pressed="true"] { border-color: var(--marron-profundo); background: var(--marfil); }
+.leyenda-item[aria-pressed="false"] .leyenda-icono { background: var(--marron-tierra); }
+.ubicacion-direccion { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.ubicacion-direccion .icono { color: var(--marron-tierra); }
+.mapa-nota { display: flex; align-items: center; gap: var(--space-2); }
+
+/* Leyenda por sector */
+.mapa-leyenda-filtros { grid-template-columns: 1fr; gap: var(--space-2); }
+.leyenda-item { border-radius: var(--radius-lg); padding: 6px 12px 6px 6px; text-transform: none; letter-spacing: 0; }
+.leyenda-item[aria-pressed="false"] .leyenda-icono { background: var(--marron-profundo); }
+.leyenda-texto { display: flex; flex-direction: column; }
+.leyenda-texto strong { font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .1em; }
+.leyenda-texto small { font: var(--text-pequeno) var(--font-sans); color: var(--marron-profundo); }
+.mapa-ayuda { margin: 0; font: var(--text-pequeno) var(--font-sans); }
+.mapa-ver-todo { margin-top: var(--space-2); min-height: 44px; padding: 0; border: 0; background: none; color: var(--marron-profundo); cursor: pointer;
+  font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 480px) and (max-width: 899px), (min-width: 1100px) { .mapa-leyenda-filtros { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 899px) { .mapa-leyenda-filtros { flex-wrap: wrap; overflow: visible; margin: var(--space-4) 0; padding: 0; } }
+
+/* Ajustes de la leyenda por sector */
+.mapa-lista .mapa-ver-todo { display: inline-flex; width: auto; grid-template-columns: none; border-bottom: 0; padding: 0; }
+@media (min-width: 900px) { .mapa-leyenda-filtros { grid-template-columns: 1fr; } }

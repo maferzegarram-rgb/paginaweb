@@ -96,20 +96,28 @@
       m.bindPopup(`<strong>${nombre}</strong><br>${tx(`A ${l.min} min a pie`, `${l.min} min walk`)}`);
     });
     if (filtros) {
-      const chips = [['todos', tx('Lo más cerca', 'Closest')], ...Object.entries(CATEGORIAS).map(([k, c]) => [k, tx(c.es, c.en)])];
-      filtros.innerHTML = chips.map(([k, t]) => `<button type="button" class="pestana" data-mapa-filtro="${k}" aria-pressed="${k === filtro}">${t}</button>`).join('');
+      // Leyenda por sector, al estilo del brochure: ícono, nombre, cuántos lugares y desde cuántos minutos
+      filtros.innerHTML = Object.entries(CATEGORIAS).map(([k, c]) => {
+        const del = LUGARES.filter((l) => l.cat === k);
+        const desde = Math.min(...del.map((l) => l.min));
+        const sub = tx(`${del.length} ${del.length === 1 ? 'lugar' : 'lugares'} · desde ${desde} min`, `${del.length} ${del.length === 1 ? 'place' : 'places'} · from ${desde} min`);
+        return `<button type="button" class="leyenda-item" data-mapa-filtro="${k}" aria-pressed="${k === filtro}">
+          <span class="leyenda-icono"><svg class="icono" aria-hidden="true"><use href="#i-${c.icono}"/></svg></span>
+          <span class="leyenda-texto"><strong>${tx(c.es, c.en)}</strong><small>${sub}</small></span></button>`;
+      }).join('');
     }
     if (lista) {
-      // Lista solo de la categoría elegida; en "Lo más cerca", los 8 lugares más próximos
-      const elegidos = marcadores
-        .filter(({ l }) => filtro === 'todos' || l.cat === filtro)
-        .sort((a, b) => a.l.min - b.l.min)
-        .slice(0, filtro === 'todos' ? 8 : undefined);
-      lista.innerHTML = `<ul>${elegidos.map(({ l }) => `<li><button type="button" data-lugar="${LUGARES.indexOf(l)}">
-        <svg class="icono" aria-hidden="true"><use href="#i-${CATEGORIAS[l.cat].icono}"/></svg>
-        <span class="lugar-nombre">${l.en ? tx(l.nombre, l.en) : l.nombre}</span>
-        <span class="lugar-dist">${distanciaTexto(metros(CASA, l.pos))}</span>
-        <span class="min">${l.min} min</span></button></li>`).join('')}</ul>`;
+      if (filtro === 'todos') {
+        lista.innerHTML = `<p class="mapa-ayuda">${tx('Toca un sector para ver sus lugares en el mapa.', 'Tap a category to see its places on the map.')}</p>`;
+      } else {
+        const elegidos = marcadores.filter(({ l }) => l.cat === filtro).sort((x, y) => x.l.min - y.l.min);
+        lista.innerHTML = `<ul>${elegidos.map(({ l }) => `<li><button type="button" data-lugar="${LUGARES.indexOf(l)}">
+          <svg class="icono" aria-hidden="true"><use href="#i-${CATEGORIAS[l.cat].icono}"/></svg>
+          <span class="lugar-nombre">${l.en ? tx(l.nombre, l.en) : l.nombre}</span>
+          <span class="lugar-dist">${distanciaTexto(metros(CASA, l.pos))}</span>
+          <span class="min">${l.min} min</span></button></li>`).join('')}</ul>
+          <button type="button" class="mapa-ver-todo" data-mapa-filtro="todos">${tx('Ver todos los sectores', 'Show all categories')}</button>`;
+      }
     }
   };
 
@@ -123,7 +131,7 @@
 
   document.addEventListener('click', (e) => {
     const f = e.target.closest('[data-mapa-filtro]');
-    if (f) { filtrar(f.dataset.mapaFiltro); return; }
+    if (f) { const k = f.dataset.mapaFiltro; filtrar(k !== 'todos' && k === filtro ? 'todos' : k); return; }
     const b = e.target.closest('[data-lugar]');
     if (b) {
       const { l, m } = marcadores[Number(b.dataset.lugar)];

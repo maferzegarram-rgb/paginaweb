@@ -9,9 +9,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" as="image" href="img/hero.webp" media="(min-width: 720px)">
   <link rel="preload" as="image" href="img/hero-movil.webp" media="(max-width: 719px)">
-  <link rel="stylesheet" href="tokens.css?v=17">
+  <link rel="stylesheet" href="tokens.css?v=19">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -314,23 +314,17 @@
     <!-- UBICACIÓN -->
     <section id="ubicacion" class="seccion fondo-beige"><div class="wrap">
       <h2 class="titulo-seccion revelar">Ubicación</h2>
-      <p class="intro revelar">Av. José Pardo 669, en una de las avenidas más arboladas de Miraflores: cafés, parques y el malecón a una caminata.</p>
-      <ul class="cerca-destacados revelar">
-        <li><span class="cerca-min">1 min</span>Gimnasio Smart Fit</li>
-        <li><span class="cerca-min">10 min</span>Parque Kennedy</li>
-        <li><span class="cerca-min">11 min</span>Malecón Cisneros</li>
-        <li><span class="cerca-min">14 min</span>Huaca Pucllana</li>
-      </ul>
       <div class="ubicacion">
         <div class="ubicacion-lista revelar">
-          <div id="mapa-filtros" class="mapa-filtros" role="group" aria-label="Filtrar lugares del mapa" data-dinamico></div>
+          <p class="ubicacion-texto">En una de las avenidas más arboladas de Miraflores, a un paso de todo lo que necesitas en tu día a día: cafés, buenos restaurantes, parques y el malecón para caminar al atardecer.</p>
+          <div id="mapa-filtros" class="mapa-leyenda-filtros" role="group" aria-label="Filtrar lugares del mapa" data-dinamico></div>
+          <p class="ubicacion-direccion"><svg class="icono" aria-hidden="true"><use href="#i-ubicacion"/></svg><span><strong>Av. José Pardo 669,</strong> Miraflores</span></p>
           <div id="mapa-lista" class="mapa-lista" data-dinamico></div>
-          <p class="mapa-leyenda"><span class="mapa-radio" aria-hidden="true"></span>El círculo marca lo que tienes a 15 minutos caminando.</p>
           <a class="btn btn-claro" href="https://www.google.com/maps/search/?api=1&query=Av.+Jos%C3%A9+Pardo+669%2C+Miraflores%2C+Lima" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
         <div class="mapa-bloque revelar">
           <div id="mapa" class="mapa" role="region" aria-label="Mapa de Casa Pardo y lugares a 15 minutos caminando"></div>
-          <p class="mapa-nota">Tiempos aproximados caminando. Datos del mapa: OpenStreetMap.</p>
+          <p class="mapa-nota"><span class="mapa-radio" aria-hidden="true"></span>El círculo marca lo que tienes a 15 minutos caminando. Tiempos aproximados; datos del mapa: OpenStreetMap.</p>
         </div>
       </div>
     </div>
@@ -498,9 +492,9 @@
     <button class="visor-nav visor-next" type="button" aria-label="Foto siguiente">›</button>
     <p class="visor-pie" data-dinamico></p>
   </dialog>
-  <script src="i18n.js?v=17"></script>
-  <script src="script.js?v=17"></script>
+  <script src="i18n.js?v=19"></script>
+  <script src="script.js?v=19"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="mapa.js?v=17"></script>
+  <script src="mapa.js?v=19"></script>
 </body>
 </html>

@@ -197,6 +197,8 @@ const TRADUCCIONES = {
   'Malecón Cisneros y Parque del Amor': 'Malecón Cisneros and Love Park',
   'Faro de la Marina': 'La Marina Lighthouse',
   'Cómo llegar': 'Get directions',
+  'En una de las avenidas más arboladas de Miraflores, a un paso de todo lo que necesitas en tu día a día: cafés, buenos restaurantes, parques y el malecón para caminar al atardecer.': 'On one of the most tree-lined avenues in Miraflores, steps from everything you need day to day: cafés, great restaurants, parks and the oceanfront for a sunset walk.',
+  'El círculo marca lo que tienes a 15 minutos caminando. Tiempos aproximados; datos del mapa: OpenStreetMap.': 'The circle shows everything within a 15-minute walk. Approximate times; map data: OpenStreetMap.',
   'Av. José Pardo 669, en una de las avenidas más arboladas de Miraflores: cafés, parques y el malecón a una caminata.': 'Av. José Pardo 669, on one of the most tree-lined avenues in Miraflores: cafés, parks and the oceanfront within walking distance.',
   'Gimnasio Smart Fit': 'Smart Fit gym',
   'Malecón Cisneros': 'Cisneros oceanfront',
