@@ -25,6 +25,10 @@ const ICONOS = {
   lavanderia: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6.5h2"/>',
   cocina: '<path d="M4 11h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7zM2 11h2M20 11h2"/><path d="M9 7.5c0-1 1-1.5 1-2.5M13 7.5c0-1 1-1.5 1-2.5"/>',
   coworking: '<rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 19h20"/>',
+  aire: '<rect x="2.5" y="4" width="19" height="8" rx="1.5"/><path d="M5.5 9h13M8 15c0 1.5-1 2-1 3.5M12 15v4.5M16 15c0 1.5 1 2 1 3.5"/>',
+  balcon: '<path d="M3 11h18M4 11v9M20 11v9M3 20h18M8 11v9M12 11v9M16 11v9"/><path d="M7 11V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v6"/>',
+  teclado: '<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9.5 7h.01M12 7h.01M14.5 7h.01M9.5 10h.01M12 10h.01M14.5 10h.01M9.5 13h.01M12 13h.01M14.5 13h.01M12 16.5v1.5"/>',
+  parrilla: '<path d="M4 9h16a8 8 0 0 1-16 0z"/><path d="M8 16.5 6 21M16 16.5l2 4.5M9 5c0-1 1-1.5 1-2.5M14 5c0-1 1-1.5 1-2.5"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
 };
 document.documentElement.classList.add('js');

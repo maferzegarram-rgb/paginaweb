@@ -49,13 +49,17 @@ Luz natural cálida, interiores ordenados, tonos crema, madera y verde de planta
 
 ## Logotipo
 
-Por ahora no hay un archivo de logo. El nombre "CASA PARDO" se compone en Playfair Display, en mayúsculas y en dos líneas (CASA / PARDO), en `carbon`. Cuando exista un logo definitivo, se agrega como recurso en el grupo Logos.
+Ilustración de línea fina de un balcón con buganvilla bajo un arco, con "CASA PARDO", "669" y "MIRAFLORES". La línea va en marrón y las flores en fucsia con hojas verde oliva. El fucsia se usa solo dentro del logo, nunca como color de la interfaz.
+
+Archivos (en `img/`):
+- `logo.webp`: versión completa a color, fondo transparente.
+- `logo-horizontal.webp`: balcón + CASA PARDO / MIRAFLORES en una línea, para el encabezado.
+- `logo-marfil.webp`: versión completa en marfil, para fondos oscuros como el pie de página.
+- `favicon.png` y `apple-touch-icon.png` (en la raíz): el balcón solo.
 
 ## Estructura del sitio (3 departamentos)
 
-1. Inicio con el hero y una tarjeta por departamento.
-2. Una página por departamento: franja de datos, galería, servicios, ubicación y botón de reserva hacia su anuncio de Airbnb.
-3. Reseñas, preguntas frecuentes y contacto.
+Por ahora, una sola página para el departamento de Av. José Pardo 669: portada, datos, el departamento, galería, servicios, el edificio, ubicación, Tu Miraflores, llegada y normas, anfitriones, preguntas frecuentes y contacto. El botón de reserva lleva al anuncio de Airbnb.
 
 ## Para Claude Code
 

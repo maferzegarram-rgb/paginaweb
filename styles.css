@@ -265,3 +265,19 @@ body.con-barra { padding-bottom: 76px; }
   .con-barra .whatsapp.subir { bottom: var(--space-8); }
   .whatsapp { right: var(--space-8); bottom: var(--space-8); }
 }
+
+/* ---------- Logo ---------- */
+.nav .logo { display: block; }
+.nav .logo img { height: 52px; width: auto; }
+.logo-pie { width: 150px; height: auto; margin-bottom: var(--space-8); }
+
+/* ---------- Tus anfitriones ---------- */
+.anfitriones { display: grid; gap: var(--space-8); }
+.cita { font: 400 var(--text-titulo-2) var(--font-display); max-width: 26ch; }
+.indicadores { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.indicadores li { padding: var(--space-4); border: 1px solid var(--beige-calido); border-radius: var(--radius-lg); font: var(--text-pequeno) var(--font-sans); }
+.indicadores .dato { display: block; font: 400 var(--text-titulo-2) var(--font-display); color: var(--marron-tierra); margin-bottom: var(--space-2); }
+@media (min-width: 720px) {
+  .nav .logo img { height: 60px; }
+  .anfitriones { grid-template-columns: 1fr 1fr; gap: var(--space-16); align-items: center; }
+}
