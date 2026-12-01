@@ -1,7 +1,7 @@
 // ================================================================
 // Casa Pardo · Mapa de alrededores (Leaflet + OpenStreetMap)
-// Coordenadas tomadas de OpenStreetMap. Los minutos son aproximados
-// (distancia en línea recta + 30 %, caminando a 80 m por minuto).
+// Coordenadas tomadas de OpenStreetMap. Los minutos y metros son la ruta
+// real a pie calculada con el servicio de rutas de OpenStreetMap (OSRM).
 // Para agregar un lugar: copia una línea de LUGARES y cambia sus datos.
 // ================================================================
 (() => {
@@ -11,32 +11,57 @@
 
   // Ubicación aproximada de Av. José Pardo 669 (entre Av. Grau y Calle Bolognesi)
   const CASA = [-12.11925, -77.0352];
-  const RADIO_15_MIN = 1200; // metros
+  const RADIO = 1000; // metros: 1 km a la redonda
 
+  // Sectores (tomados del brochure, solo los útiles para un huésped)
   const CATEGORIAS = {
-    comer:   { es: 'Comer y café', en: 'Food & coffee', icono: 'cocina' },
-    parques: { es: 'Parques y malecón', en: 'Parks & oceanfront', icono: 'arbol' },
-    diario:  { es: 'Día a día', en: 'Everyday', icono: 'bolsa' },
-    cultura: { es: 'Cultura', en: 'Culture', icono: 'columna' },
+    restaurantes:  { es: 'Restaurantes', en: 'Restaurants', icono: 'cubiertos' },
+    cafes:         { es: 'Cafés', en: 'Cafés', icono: 'taza' },
+    bares:         { es: 'Bares', en: 'Bars', icono: 'copa' },
+    supermercados: { es: 'Supermercados', en: 'Supermarkets', icono: 'carrito' },
+    salud:         { es: 'Salud y deporte', en: 'Health & fitness', icono: 'cruz' },
+    parques:       { es: 'Parques y malecón', en: 'Parks & oceanfront', icono: 'arbol' },
+    cultura:       { es: 'Cultura', en: 'Culture', icono: 'columna' },
+    embajadas:     { es: 'Embajadas', en: 'Embassies', icono: 'bandera' },
   };
 
+  // Lugares reales (OpenStreetMap). min y m = ruta real a pie desde Casa Pardo (OSRM, perfil peatonal)
   const LUGARES = [
-    { cat: 'comer', nombre: 'Ohashi Maki', min: 2, pos: [-12.1202525, -77.0351317] },
-    { cat: 'comer', nombre: 'Starbucks', min: 6, pos: [-12.1193035, -77.0317667] },
-    { cat: 'comer', nombre: 'Costazul Seafood', min: 7, pos: [-12.1201945, -77.0388087] },
-    { cat: 'comer', nombre: 'Mercado San Ramón', min: 7, pos: [-12.1213715, -77.0318142] },
-    { cat: 'comer', nombre: 'Panchita', min: 8, pos: [-12.1177556, -77.0312013] },
-    { cat: 'comer', nombre: 'La Cabrera', min: 10, pos: [-12.1168255, -77.0299869] },
-    { cat: 'parques', nombre: 'Parque Kennedy', en: 'Kennedy Park', min: 10, pos: [-12.1217806, -77.0304221] },
-    { cat: 'parques', nombre: 'Parque Raimondi', en: 'Raimondi Park', min: 11, pos: [-12.1245086, -77.0381724] },
-    { cat: 'parques', nombre: 'Malecón Cisneros', en: 'Cisneros oceanfront', min: 11, pos: [-12.1222570, -77.0405229] },
-    { cat: 'parques', nombre: 'Faro La Marina', en: 'La Marina Lighthouse', min: 12, pos: [-12.1236743, -77.0401520] },
-    { cat: 'parques', nombre: 'Parque del Amor', en: 'Love Park', min: 14, pos: [-12.1267365, -77.0365127] },
-    { cat: 'cultura', nombre: 'Huaca Pucllana', min: 14, pos: [-12.1114871, -77.0339531] },
-    { cat: 'diario', nombre: 'Smart Fit', min: 1, pos: [-12.1184982, -77.0350561] },
-    { cat: 'diario', nombre: 'Inkafarma', min: 10, pos: [-12.1193433, -77.0296634] },
-    { cat: 'diario', nombre: 'Plaza Vea', min: 16, pos: [-12.1120901, -77.0295413] },
-    { cat: 'diario', nombre: 'Wong Óvalo Gutiérrez', min: 16, pos: [-12.1101493, -77.0361679] },
+    { cat: 'restaurantes', nombre: "Ohashi Maki", min: 3, m: 202, pos: [-12.1202525, -77.0351317] },
+    { cat: 'restaurantes', nombre: "Costazul Seafood", min: 8, m: 522, pos: [-12.1201945, -77.0388087] },
+    { cat: 'restaurantes', nombre: "Mercado San Ramón", min: 9, m: 627, pos: [-12.1213715, -77.0318142] },
+    { cat: 'restaurantes', nombre: "Panchita", min: 8, m: 570, pos: [-12.1177556, -77.0312013] },
+    { cat: 'restaurantes', nombre: "La Cabrera", min: 11, m: 815, pos: [-12.1168255, -77.0299869] },
+    { cat: 'cafes', nombre: "Delizia Café", min: 3, m: 218, pos: [-12.1203632, -77.0352776] },
+    { cat: 'cafes', nombre: "Los Silencios Café & Vinilos", min: 6, m: 417, pos: [-12.1204476, -77.0328108] },
+    { cat: 'cafes', nombre: "Latte Bakery", min: 8, m: 526, pos: [-12.1172069, -77.0380171] },
+    { cat: 'cafes', nombre: "Les Gourmands", min: 8, m: 529, pos: [-12.1220099, -77.032931] },
+    { cat: 'cafes', nombre: "Havanna", min: 9, m: 635, pos: [-12.122799, -77.0323338] },
+    { cat: 'cafes', nombre: "Starbucks", min: 6, m: 395, pos: [-12.1193035, -77.0317667] },
+    { cat: 'bares', nombre: "La Destilería", min: 6, m: 420, pos: [-12.120678, -77.0329121] },
+    { cat: 'bares', nombre: "El Bar de San Ramon", min: 9, m: 662, pos: [-12.1215317, -77.0318279] },
+    { cat: 'bares', nombre: "The Old Pub", min: 9, m: 657, pos: [-12.1216472, -77.0318899] },
+    { cat: 'bares', nombre: "Nazca Pisco Lounge", min: 10, m: 678, pos: [-12.1216614, -77.0317018] },
+    { cat: 'bares', nombre: "Molly's Irish Pub", min: 10, m: 719, pos: [-12.1220875, -77.0317197] },
+    { cat: 'supermercados', nombre: "Wong", min: 9, m: 646, pos: [-12.1228117, -77.0322008] },
+    { cat: 'supermercados', nombre: "Metro", min: 15, m: 1049, pos: [-12.1231623, -77.0298724] },
+    { cat: 'supermercados', nombre: "Tottus", min: 14, m: 997, pos: [-12.1119591, -77.0372658] },
+    { cat: 'supermercados', nombre: "Vivanda", min: 17, m: 1203, pos: [-12.1243749, -77.0280731] },
+    { cat: 'salud', nombre: "Boticas y Salud", min: 2, m: 75, pos: [-12.1188928, -77.0346497] },
+    { cat: 'salud', nombre: "Mifarma", min: 8, m: 561, pos: [-12.1189036, -77.0302265] },
+    { cat: 'salud', nombre: "Clínica Delgado", min: 13, m: 907, pos: [-12.1131102, -77.0330522] },
+    { cat: 'salud', nombre: "Clínica Good Hope", min: 12, m: 870, pos: [-12.1257669, -77.0346483] },
+    { cat: 'salud', nombre: "Smart Fit", min: 2, m: 116, pos: [-12.1184982, -77.0350561] },
+    { cat: 'parques', nombre: "Parque Kennedy", en: "Kennedy Park", min: 12, m: 828, pos: [-12.1217806, -77.0304221] },
+    { cat: 'parques', nombre: "Parque Raimondi", en: "Raimondi Park", min: 13, m: 928, pos: [-12.1245086, -77.0381724] },
+    { cat: 'parques', nombre: "Malecón Cisneros", en: "Cisneros oceanfront", min: 14, m: 976, pos: [-12.122257, -77.0405229] },
+    { cat: 'parques', nombre: "Faro La Marina", en: "La Marina Lighthouse", min: 15, m: 1070, pos: [-12.1236743, -77.040152] },
+    { cat: 'parques', nombre: "Parque del Amor", en: "Love Park", min: 15, m: 1101, pos: [-12.1267365, -77.0365127] },
+    { cat: 'cultura', nombre: "Huaca Pucllana", min: 22, m: 1496, pos: [-12.1114871, -77.0339531] },
+    { cat: 'cultura', nombre: "ChocoMuseo", min: 6, m: 378, pos: [-12.1208705, -77.0333873] },
+    { cat: 'embajadas', nombre: "Embajada de Canadá", en: "Embassy of Canada", min: 4, m: 254, pos: [-12.1207917, -77.0361072] },
+    { cat: 'embajadas', nombre: "Embajada de Brasil", en: "Embassy of Brazil", min: 6, m: 426, pos: [-12.1184466, -77.0375931] },
+    { cat: 'embajadas', nombre: "Embajada de Bélgica", en: "Embassy of Belgium", min: 13, m: 947, pos: [-12.1135764, -77.032169] },
   ];
 
   const metros = (a, b) => {
@@ -69,10 +94,11 @@
 
   // Radio de 15 minutos caminando
   const radio = L.circle(CASA, {
-    radius: RADIO_15_MIN, color: '#8A7865', weight: 1.5, dashArray: '6 6',
+    radius: RADIO, color: '#8A7865', weight: 1.5, dashArray: '6 6',
     fillColor: '#8A7865', fillOpacity: 0.07, interactive: false,
   }).addTo(mapa);
-  mapa.fitBounds(radio.getBounds(), { padding: [8, 8] });
+  // Encuadre: el círculo y todos los lugares
+  mapa.fitBounds(L.latLngBounds([...LUGARES.map((l) => l.pos), ...[radio.getBounds().getNorthWest(), radio.getBounds().getSouthEast()]]), { padding: [16, 16] });
 
   // El edificio
   const casa = L.marker(CASA, { icon: icono('casa', 'pin-casa'), zIndexOffset: 1000, keyboard: true, title: 'Casa Pardo' }).addTo(mapa);
@@ -114,7 +140,7 @@
         lista.innerHTML = `<ul>${elegidos.map(({ l }) => `<li><button type="button" data-lugar="${LUGARES.indexOf(l)}">
           <svg class="icono" aria-hidden="true"><use href="#i-${CATEGORIAS[l.cat].icono}"/></svg>
           <span class="lugar-nombre">${l.en ? tx(l.nombre, l.en) : l.nombre}</span>
-          <span class="lugar-dist">${distanciaTexto(metros(CASA, l.pos))}</span>
+          <span class="lugar-dist">${distanciaTexto(l.m)}</span>
           <span class="min">${l.min} min</span></button></li>`).join('')}</ul>
           <button type="button" class="mapa-ver-todo" data-mapa-filtro="todos">${tx('Ver todos los sectores', 'Show all categories')}</button>`;
       }

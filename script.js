@@ -46,6 +46,12 @@ const ICONOS = {
   arbol: '<path d="M12 21v-6"/><path d="M12 15c-4 0-6.5-2.3-6.5-5.3 0-2.4 1.7-4.2 3.8-4.6A3.8 3.8 0 0 1 12 3a3.8 3.8 0 0 1 2.7 2.1c2.1.4 3.8 2.2 3.8 4.6 0 3-2.5 5.3-6.5 5.3z"/>',
   bolsa: '<path d="M5 8h14l-1 12.5H6L5 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>',
   columna: '<path d="M4 20h16M5 9h14M6 9v11M10 9v11M14 9v11M18 9v11M3 9l9-5 9 5"/>',
+  cubiertos: '<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 1-3 3.2-3 6v4h3v8"/>',
+  taza: '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
+  copa: '<path d="M6 4h12l-6 8-6-8zM12 12v8M8 20h8"/>',
+  carrito: '<path d="M3 4h2l2.5 11h10L20 8H6.5"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+  cruz: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/>',
+  bandera: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
 };
 document.documentElement.classList.add('js');

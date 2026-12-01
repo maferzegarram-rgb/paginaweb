@@ -81,7 +81,7 @@ const TRADUCCIONES = {
   'Seguridad 24 horas y cámara de vigilancia afuera del departamento': '24-hour security and a security camera outside the apartment',
   'Edificio': 'Building',
   'Diseñado por Reusche + Reyna Atelier': 'Designed by Reusche + Reyna Atelier',
-  'A 10 minutos a pie del Parque Kennedy': 'A 10-minute walk from Kennedy Park',
+  'A 12 minutos a pie del Parque Kennedy': 'A 12-minute walk from Kennedy Park',
   'Confort': 'Comfort',
   'Aire acondicionado portátil en los cuartos': 'Portable air conditioning in the bedrooms',
 
@@ -198,7 +198,8 @@ const TRADUCCIONES = {
   'Faro de la Marina': 'La Marina Lighthouse',
   'Cómo llegar': 'Get directions',
   'En una de las avenidas más arboladas de Miraflores, a un paso de todo lo que necesitas en tu día a día: cafés, buenos restaurantes, parques y el malecón para caminar al atardecer.': 'On one of the most tree-lined avenues in Miraflores, steps from everything you need day to day: cafés, great restaurants, parks and the oceanfront for a sunset walk.',
-  'El círculo marca lo que tienes a 15 minutos caminando. Tiempos aproximados; datos del mapa: OpenStreetMap.': 'The circle shows everything within a 15-minute walk. Approximate times; map data: OpenStreetMap.',
+  'El círculo marca 1 km a la redonda. Los minutos son la ruta real a pie; datos del mapa: OpenStreetMap.': 'The circle marks a 1 km radius. Minutes are the actual walking route; map data: OpenStreetMap.',
+  'Mapa de Casa Pardo y lugares cercanos': 'Map of Casa Pardo and nearby places',
   'Av. José Pardo 669, en una de las avenidas más arboladas de Miraflores: cafés, parques y el malecón a una caminata.': 'Av. José Pardo 669, on one of the most tree-lined avenues in Miraflores: cafés, parks and the oceanfront within walking distance.',
   'Gimnasio Smart Fit': 'Smart Fit gym',
   'Malecón Cisneros': 'Cisneros oceanfront',

@@ -632,3 +632,12 @@ body.con-barra { padding-bottom: 76px; }
 /* Ajustes de la leyenda por sector */
 .mapa-lista .mapa-ver-todo { display: inline-flex; width: auto; grid-template-columns: none; border-bottom: 0; padding: 0; }
 @media (min-width: 900px) { .mapa-leyenda-filtros { grid-template-columns: 1fr; } }
+
+/* 8 sectores: leyenda en 2 columnas compactas */
+.mapa-leyenda-filtros { grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) { .mapa-leyenda-filtros { grid-template-columns: 1fr 1fr; } }
+.leyenda-texto small { font-size: 13px; line-height: 18px; }
+.mapa-leyenda-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.leyenda-item, .leyenda-texto { min-width: 0; }
+.leyenda-texto strong { overflow-wrap: anywhere; }
+@media (max-width: 400px) { .mapa-leyenda-filtros { grid-template-columns: minmax(0, 1fr); } }
