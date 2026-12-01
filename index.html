@@ -3,19 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Casa Pardo · Alojamiento boutique en Lima</title>
-  <meta name="description" content="Tres departamentos en Miraflores, Lima, con una misma forma de recibir.">
+  <title>Casa Pardo · Departamento en Miraflores, Lima</title>
+  <meta name="description" content="Departamento boutique en Av. José Pardo 669, Miraflores. Piscina en la azotea con vista al mar, gimnasio, coworking y todo pensado para que te sientas en casa.">
+  <link rel="preload" as="image" href="img/hero.webp" media="(min-width: 720px)">
+  <link rel="preload" as="image" href="img/hero-movil.webp" media="(max-width: 719px)">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header class="nav">
     <div class="wrap nav-inner">
       <a href="index.html" class="logo" aria-label="Casa Pardo, inicio">CASA<br>PARDO</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
-      <nav id="menu" class="menu">
-        <a href="#departamentos">Departamentos</a>
-        <a href="#resenas">Reseñas</a>
+      <nav id="menu" class="menu" aria-label="Principal">
+        <a href="#departamento">El departamento</a>
+        <a href="#edificio">El edificio</a>
+        <a href="#ubicacion">Ubicación</a>
         <a href="#preguntas">Preguntas</a>
         <a href="#contacto">Contacto</a>
         <span class="idioma"><strong>ES</strong> | <span title="Próximamente">EN</span></span>
@@ -23,130 +27,195 @@
     </div>
   </header>
 
-  <main>
-    <!-- HERO: coloca tu foto en img/hero.jpg -->
-    <section class="hero" style="--foto: url('img/hero.jpg')">
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero">
+      <picture class="hero-foto">
+        <source media="(max-width: 719px)" srcset="img/hero-movil.webp">
+        <img src="img/hero.webp" alt="Sala luminosa de Casa Pardo con sofá crema y ventanal hacia Miraflores" width="2000" height="1500" fetchpriority="high">
+      </picture>
       <div class="hero-overlay"></div>
       <div class="wrap hero-contenido">
         <p class="etiqueta">Alojamiento boutique en Lima</p>
         <h1>Tu hogar en el corazón de Miraflores</h1>
-        <p class="hero-texto">Tres departamentos con una misma forma de recibir: luz natural, orden y todo pensado para que llegues y te sientas en casa.</p>
+        <p class="hero-texto">Un departamento sereno y luminoso, con piscina en la azotea y vista al mar. Todo pensado para que llegues y te sientas en casa.</p>
         <div class="acciones">
-          <a href="#departamentos" class="btn btn-primario">Reserva ahora</a>
-          <a href="#departamentos" class="btn btn-secundario">Ver departamentos</a>
+          <a href="https://www.airbnb.com.pe/rooms/1820381652735442313" class="btn btn-primario" target="_blank" rel="noopener">Reserva ahora</a>
+          <a href="#galeria" class="btn btn-secundario">Ver galería</a>
         </div>
       </div>
     </section>
 
     <!-- FRANJA DE DATOS -->
-    <section class="franja">
+    <!-- Verifica estos números con tu anuncio de Airbnb -->
+    <section class="franja" aria-label="Datos del departamento">
       <ul class="wrap datos">
-        <li><svg class="icono"><use href="#i-ubicacion"/></svg>Miraflores</li>
-        <li><svg class="icono"><use href="#i-wifi"/></svg>Wifi</li>
-        <li><svg class="icono"><use href="#i-seguridad"/></svg>Seguridad</li>
-        <li><svg class="icono"><use href="#i-lavanderia"/></svg>Lavandería</li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-huespedes"/></svg>4 huéspedes</li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-cama"/></svg>2 dormitorios</li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-ducha"/></svg>2 baños</li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-ubicacion"/></svg>Miraflores</li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-wifi"/></svg>Wifi</li>
       </ul>
     </section>
 
-    <!-- DEPARTAMENTOS -->
-    <section id="departamentos" class="seccion wrap">
-      <h2 class="titulo-seccion">Los departamentos</h2>
-      <div class="tarjetas">
-        <a class="tarjeta" href="departamento-1.html">
-          <div class="foto" style="--foto: url('img/depa-1.jpg')"></div>
-          <div class="tarjeta-cuerpo">
-            <h3>Departamento Uno</h3>
-            <p>Luminoso, con vista al parque y cocina equipada.</p>
-            <ul class="mini-datos">
-              <li><svg class="icono"><use href="#i-huespedes"/></svg>4</li>
-              <li><svg class="icono"><use href="#i-cama"/></svg>2</li>
-              <li><svg class="icono"><use href="#i-ducha"/></svg>2</li>
-            </ul>
-            <span class="enlace">Ver departamento</span>
-          </div>
-        </a>
-        <a class="tarjeta" href="departamento-2.html">
-          <div class="foto" style="--foto: url('img/depa-2.jpg')"></div>
-          <div class="tarjeta-cuerpo">
-            <h3>Departamento Dos</h3>
-            <p>Ideal para parejas, a pasos del malecón.</p>
-            <ul class="mini-datos">
-              <li><svg class="icono"><use href="#i-huespedes"/></svg>2</li>
-              <li><svg class="icono"><use href="#i-cama"/></svg>1</li>
-              <li><svg class="icono"><use href="#i-ducha"/></svg>1</li>
-            </ul>
-            <span class="enlace">Ver departamento</span>
-          </div>
-        </a>
-        <a class="tarjeta" href="departamento-3.html">
-          <div class="foto" style="--foto: url('img/depa-3.jpg')"></div>
-          <div class="tarjeta-cuerpo">
-            <h3>Departamento Tres</h3>
-            <p>Amplio, con piscina y gimnasio en el edificio.</p>
-            <ul class="mini-datos">
-              <li><svg class="icono"><use href="#i-huespedes"/></svg>6</li>
-              <li><svg class="icono"><use href="#i-cama"/></svg>3</li>
-              <li><svg class="icono"><use href="#i-ducha"/></svg>2</li>
-            </ul>
-            <span class="enlace">Ver departamento</span>
-          </div>
-        </a>
+    <!-- EL DEPARTAMENTO -->
+    <section id="departamento" class="seccion wrap angosto">
+      <h2 class="titulo-seccion revelar">El departamento</h2>
+      <p class="revelar">Un espacio sereno en tonos crema y madera, con luz natural y vista a la ciudad. La sala tiene sofá amplio, Smart TV y una pared de listones con luz cálida para las noches. El comedor se abre a la cocina, equipada con horno, cocina a gas, refrigeradora y todo lo necesario para cocinar como en casa.</p>
+      <p class="revelar">Los dos dormitorios tienen ropa de cama blanca y mantas de lino, y el departamento cuenta con lavadora propia. Ideal para familias, parejas o amigos que buscan tranquilidad sin alejarse de todo.</p>
+    </section>
+
+    <section id="galeria" class="seccion wrap">
+      <h2 class="titulo-seccion revelar">Galería</h2>
+      <div class="galeria" data-galeria>
+        <figure class="grande revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-sala-calida.webp" alt="Sala con pared de listones iluminada y Smart TV" width="1000" height="1333" loading="lazy"></button></figure>
+        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-comedor.webp" alt="Comedor para cuatro junto a la cocina" width="1000" height="1333" loading="lazy"></button></figure>
+        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-dormitorio.webp" alt="Dormitorio principal con cama doble y cojines tierra" width="1000" height="1333" loading="lazy"></button></figure>
+        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-cocina.webp" alt="Cocina equipada con horno y cocina a gas" width="1000" height="1333" loading="lazy"></button></figure>
+        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-dormitorio-2.webp" alt="Segundo dormitorio con cabecera tapizada" width="1000" height="1333" loading="lazy"></button></figure>
+        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-sala-vertical.webp" alt="Vista de la sala hacia el ventanal" width="1000" height="1333" loading="lazy"></button></figure>
+        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-bano.webp" alt="Baño con espejo iluminado y ducha de vidrio" width="1000" height="1333" loading="lazy"></button></figure>
+        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/edificio-piscina.webp" alt="Piscina en la azotea del edificio" width="1000" height="1333" loading="lazy"></button></figure>
+        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/edificio-vista-mar.webp" alt="Vista al mar desde la azotea" width="1000" height="1333" loading="lazy"></button></figure>
       </div>
     </section>
 
-    <!-- RESEÑAS -->
-    <section id="resenas" class="seccion fondo-beige">
+    <section class="seccion fondo-beige">
       <div class="wrap">
-        <h2 class="titulo-seccion">Reseñas</h2>
-        <div class="resenas">
-          <figure class="resena">
-            <blockquote>“Todo impecable y muy bien ubicado. Se siente como llegar a casa.”</blockquote>
-            <figcaption>Lucía · Buenos Aires</figcaption>
+        <h2 class="titulo-seccion revelar">Servicios</h2>
+        <ul class="servicios">
+          <li><svg class="icono" aria-hidden="true"><use href="#i-wifi"/></svg>Wifi</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-tv"/></svg>Smart TV</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-cocina"/></svg>Cocina equipada</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-lavanderia"/></svg>Lavadora</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-piscina"/></svg>Piscina</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-gimnasio"/></svg>Gimnasio</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-coworking"/></svg>Coworking</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-seguridad"/></svg>Seguridad</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EL EDIFICIO -->
+    <section id="edificio" class="seccion">
+      <div class="wrap">
+        <h2 class="titulo-seccion revelar">El edificio</h2>
+        <p class="intro revelar">Además de tu departamento, tienes a mano espacios para nadar, entrenar, trabajar o simplemente mirar el atardecer sobre el mar.</p>
+        <div class="mosaico" data-galeria>
+          <figure class="revelar destacado">
+            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-piscina-atardecer.webp" alt="Piscina en la azotea al atardecer con vista al mar de Miraflores" width="900" height="1600" loading="lazy"></button>
+            <figcaption>Piscina en la azotea</figcaption>
           </figure>
-          <figure class="resena">
-            <blockquote>“Atención cercana y el departamento tal cual las fotos. Volveremos.”</blockquote>
-            <figcaption>Mark · Toronto</figcaption>
+          <figure class="revelar">
+            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-lounge.webp" alt="Lounge del edificio con sillones y plantas" width="1000" height="1333" loading="lazy"></button>
+            <figcaption>Lounge</figcaption>
           </figure>
-          <figure class="resena">
-            <blockquote>“Tranquilo, luminoso y a pocos minutos del malecón.”</blockquote>
-            <figcaption>Andrea · Santiago</figcaption>
+          <figure class="revelar">
+            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-terraza.webp" alt="Terraza con césped, sofá y cojines" width="1000" height="1333" loading="lazy"></button>
+            <figcaption>Terraza</figcaption>
+          </figure>
+          <figure class="revelar">
+            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-zona-social.webp" alt="Zona social con cocina y mesa para compartir" width="1000" height="1333" loading="lazy"></button>
+            <figcaption>Zona social</figcaption>
+          </figure>
+          <figure class="revelar">
+            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-gimnasio.webp" alt="Gimnasio del edificio" width="1000" height="1333" loading="lazy"></button>
+            <figcaption>Gimnasio</figcaption>
+          </figure>
+          <figure class="revelar">
+            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-jardin.webp" alt="Jardín interior con árbol e iluminación cálida" width="1000" height="1333" loading="lazy"></button>
+            <figcaption>Jardín</figcaption>
+          </figure>
+          <figure class="revelar">
+            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-vista-mar.webp" alt="Vista al mar de Miraflores desde la azotea" width="1000" height="1333" loading="lazy"></button>
+            <figcaption>Vista al mar</figcaption>
+          </figure>
+          <figure class="revelar">
+            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-piscina.webp" alt="Piscina de la azotea durante el día" width="1000" height="1333" loading="lazy"></button>
+            <figcaption>Piscina de día</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
+    <!-- UBICACIÓN -->
+    <section id="ubicacion" class="seccion fondo-beige"><div class="wrap">
+      <h2 class="titulo-seccion revelar">Ubicación</h2>
+      <div class="ubicacion">
+        <div class="revelar">
+          <p class="direccion">Av. José Pardo 669<br>Miraflores, Lima</p>
+          <p>Sobre una de las avenidas más arboladas de Miraflores, cerca de cafés, restaurantes, parques y del malecón.</p>
+          <ul class="cerca">
+            <li>Parque Kennedy</li>
+            <li>Malecón de Miraflores</li>
+            <li>Larcomar</li>
+            <li>Óvalo Gutiérrez</li>
+          </ul>
+          <a class="btn btn-claro" href="https://www.google.com/maps/search/?api=1&query=Av.+Jos%C3%A9+Pardo+669%2C+Miraflores%2C+Lima" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+        <iframe class="mapa revelar" title="Mapa: Av. José Pardo 669, Miraflores" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Av.%20Jos%C3%A9%20Pardo%20669%2C%20Miraflores%2C%20Lima&z=16&output=embed"></iframe>
+      </div>
+    </div>
+    </section>
+
+    <!-- RESEÑAS: REEMPLAZAR por reseñas reales de tu anuncio de Airbnb (estas son de ejemplo) -->
+    <section id="resenas" class="seccion">
+      <div class="wrap">
+        <h2 class="titulo-seccion revelar">Reseñas</h2>
+        <div class="resenas">
+          <figure class="resena revelar">
+            <blockquote>“Todo impecable y muy bien ubicado. Se siente como llegar a casa.”</blockquote>
+            <figcaption>Nombre · Ciudad</figcaption>
+          </figure>
+          <figure class="resena revelar">
+            <blockquote>“Atención cercana y el departamento tal cual las fotos. Volveremos.”</blockquote>
+            <figcaption>Nombre · Ciudad</figcaption>
+          </figure>
+          <figure class="resena revelar">
+            <blockquote>“La piscina al atardecer vale el viaje. Tranquilo y luminoso.”</blockquote>
+            <figcaption>Nombre · Ciudad</figcaption>
+          </figure>
+        </div>
+        <div class="centrado cta-resenas">
+          <a href="https://www.airbnb.com.pe/rooms/1820381652735442313" class="btn btn-primario" target="_blank" rel="noopener">Reserva ahora</a>
+        </div>
+      </div>
+    </section>
+
     <!-- PREGUNTAS FRECUENTES -->
-    <section id="preguntas" class="seccion wrap angosto">
-      <h2 class="titulo-seccion">Preguntas frecuentes</h2>
+    <section id="preguntas" class="seccion fondo-beige"><div class="wrap angosto">
+      <h2 class="titulo-seccion revelar">Preguntas frecuentes</h2>
       <details>
         <summary>¿A qué hora es el check-in y el check-out?</summary>
         <p>El check-in es desde las 3:00 p. m. y el check-out hasta las 11:00 a. m. Si necesitas otro horario, escríbenos.</p>
       </details>
       <details>
         <summary>¿Cómo reservo?</summary>
-        <p>Cada departamento tiene su botón "Reserva ahora", que te lleva a su anuncio en Airbnb.</p>
+        <p>Con el botón "Reserva ahora", que te lleva a nuestro anuncio en Airbnb. Ahí ves la disponibilidad y el precio de tus fechas.</p>
+      </details>
+      <details>
+        <summary>¿Puedo usar la piscina y el gimnasio?</summary>
+        <p>Sí. Las áreas comunes del edificio están disponibles para los huéspedes, según el horario y las normas del edificio.</p>
       </details>
       <details>
         <summary>¿Hay estacionamiento?</summary>
-        <p>Depende del departamento. Lo encontrarás en la sección de servicios de cada uno.</p>
+        <p>Consúltanos antes de reservar y te confirmamos la disponibilidad.</p>
       </details>
-      <details>
-        <summary>¿Qué tan lejos está del malecón?</summary>
-        <p>Entre cinco y diez minutos caminando, según el departamento.</p>
-      </details>
+    </div>
     </section>
 
     <!-- CONTACTO -->
-    <section id="contacto" class="seccion fondo-beige">
+    <section id="contacto" class="seccion">
       <div class="wrap angosto">
         <h2 class="titulo-seccion">Contacto</h2>
-        <p>Cuéntanos tus fechas y te ayudamos a elegir el departamento ideal.</p>
+        <p>Cuéntanos tus fechas y resolvemos tus dudas antes de reservar. También puedes escribirnos por <a href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener">Instagram @casapardo669</a>.</p>
         <form id="form" class="form">
-          <label>Nombre<input name="nombre" required></label>
-          <label>Correo<input name="correo" type="email" required></label>
+          <label>Nombre<input name="nombre" autocomplete="name" required></label>
+          <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
           <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
           <button class="btn btn-primario" type="submit">Enviar</button>
-          <p id="ok" class="ok" hidden>Gracias. Te responderemos pronto.</p>
+          <p id="ok" class="ok" role="status" hidden>Gracias. Te responderemos pronto.</p>
         </form>
       </div>
     </section>
@@ -155,10 +224,21 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span class="logo">CASA<br>PARDO</span>
-      <p>Miraflores, Lima · Perú</p>
+      <div>
+        <p>Av. José Pardo 669, Miraflores · Lima, Perú</p>
+        <p><a class="social" href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg>@casapardo669</a></p>
+      </div>
       <p>© <span id="year"></span> Casa Pardo</p>
     </div>
   </footer>
+
+  <dialog id="visor" class="visor" aria-label="Galería de fotos">
+    <button class="visor-cerrar" type="button" aria-label="Cerrar">×</button>
+    <button class="visor-nav visor-prev" type="button" aria-label="Foto anterior">‹</button>
+    <img alt="">
+    <button class="visor-nav visor-next" type="button" aria-label="Foto siguiente">›</button>
+    <p class="visor-pie"></p>
+  </dialog>
   <script src="script.js"></script>
 </body>
 </html>

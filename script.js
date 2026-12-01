@@ -11,7 +11,11 @@ const ICONOS = {
   gimnasio: '<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
   seguridad: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
   lavanderia: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6.5h2"/>',
+  cocina: '<path d="M4 11h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7zM2 11h2M20 11h2"/><path d="M9 7.5c0-1 1-1.5 1-2.5M13 7.5c0-1 1-1.5 1-2.5"/>',
+  coworking: '<rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 19h20"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
 };
+document.documentElement.classList.add('js');
 const sprite = Object.entries(ICONOS)
   .map(([nombre, trazo]) => `<symbol id="i-${nombre}" viewBox="0 0 24 24">${trazo}</symbol>`).join('');
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${sprite}</svg>`);
@@ -30,6 +34,49 @@ menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
   menu.classList.remove('abierto');
   boton.setAttribute('aria-expanded', false);
 }));
+
+// Aparición suave al hacer scroll (se desactiva sola con "reducir movimiento" vía CSS)
+const revelables = document.querySelectorAll('.revelar');
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  revelables.forEach((el) => obs.observe(el));
+} else {
+  revelables.forEach((el) => el.classList.add('visible'));
+}
+
+// Visor de galería: clic en una foto para verla en grande, flechas para navegar
+const visor = document.getElementById('visor');
+if (visor && visor.showModal) {
+  const imgVisor = visor.querySelector('img');
+  const pie = visor.querySelector('.visor-pie');
+  let fotos = [];
+  let actual = 0;
+  let origen = null;
+  const mostrar = (i) => {
+    actual = (i + fotos.length) % fotos.length;
+    const img = fotos[actual];
+    imgVisor.src = img.currentSrc || img.src;
+    imgVisor.alt = img.alt;
+    pie.textContent = `${img.alt} · ${actual + 1} de ${fotos.length}`;
+  };
+  document.querySelectorAll('[data-galeria]').forEach((galeria) => {
+    const imgs = [...galeria.querySelectorAll('.foto-btn img')];
+    galeria.querySelectorAll('.foto-btn').forEach((btn, i) => btn.addEventListener('click', () => {
+      fotos = imgs; origen = btn; mostrar(i); visor.showModal();
+    }));
+  });
+  visor.querySelector('.visor-cerrar').addEventListener('click', () => visor.close());
+  visor.querySelector('.visor-prev').addEventListener('click', () => mostrar(actual - 1));
+  visor.querySelector('.visor-next').addEventListener('click', () => mostrar(actual + 1));
+  visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') mostrar(actual - 1);
+    if (e.key === 'ArrowRight') mostrar(actual + 1);
+  });
+  visor.addEventListener('close', () => origen && origen.focus());
+}
 
 // Formulario de contacto (demo: todavía no envía a ningún lado)
 const form = document.getElementById('form');
