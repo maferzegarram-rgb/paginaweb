@@ -206,3 +206,62 @@ details[open] summary::after { content: "−"; }
   .footer-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-8); }
 }
 .fondo-beige .btn-claro { background: var(--marfil); }
+
+/* ---------- Ficha del departamento ---------- */
+.depa { display: grid; gap: var(--space-8); }
+.ficha { margin: 0; border-top: 1px solid var(--taupe); }
+.ficha div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--beige-calido); }
+.ficha dt { font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em; padding-top: 4px; }
+.ficha dd { margin: 0; }
+
+/* ---------- Niveles del edificio ---------- */
+.niveles { display: grid; gap: var(--space-8); margin-top: var(--space-16); }
+.nivel { border-top: 1px solid var(--taupe); padding-top: var(--space-4); }
+.nivel ul, .guia ul, .normas ul { list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+.nivel li, .guia li { padding: var(--space-2) 0; border-bottom: 1px solid var(--beige-calido); }
+
+/* ---------- Tu Miraflores ---------- */
+.guia { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-4); }
+.guia-grupo .etiqueta { color: var(--marron-profundo); }
+
+/* ---------- Llegada y normas ---------- */
+.normas { display: grid; gap: var(--space-8); }
+.normas li { padding: var(--space-4) 0; border-bottom: 1px solid var(--taupe); }
+.normas strong { font-weight: 600; }
+
+/* ---------- Calificación ---------- */
+.calificacion { margin: calc(-1 * var(--space-4)) 0 var(--space-8); font: 400 var(--text-titulo-2) var(--font-display); }
+.calificacion small { display: block; font: 400 var(--text-pequeno) var(--font-sans); color: var(--carbon); }
+.hero-calificacion { margin-top: var(--space-4); font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em; }
+
+/* ---------- Barra de reserva fija (solo celular) ---------- */
+.barra-reserva { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-4); padding: 12px var(--space-4) calc(12px + env(safe-area-inset-bottom)); background: var(--marfil);
+  border-top: 1px solid var(--taupe); transform: translateY(110%); transition: transform .3s ease-out; }
+.barra-reserva.visible { transform: none; }
+.barra-info { display: flex; flex-direction: column; min-width: 0; }
+.barra-precio { font: 400 17px/22px var(--font-display); white-space: nowrap; }
+.barra-sub { font: var(--text-pequeno) var(--font-sans); }
+.barra-reserva .btn { padding: 0 var(--space-4); white-space: nowrap; }
+body.con-barra { padding-bottom: 76px; }
+
+/* ---------- Botón de WhatsApp ---------- */
+.whatsapp { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 21; width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--marron-profundo); color: var(--marfil);
+  border: 1px solid var(--marfil); transition: bottom .3s ease-out, opacity .2s; }
+.whatsapp[hidden] { display: none; }
+.whatsapp:hover { opacity: .9; }
+.whatsapp svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.con-barra .whatsapp.subir { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+@media (prefers-reduced-motion: reduce) { .barra-reserva, .whatsapp { transition: none; } }
+@media (min-width: 720px) {
+  .depa { grid-template-columns: 1.3fr 1fr; gap: var(--space-16); align-items: start; }
+  .niveles { grid-template-columns: 1fr 1fr; }
+  .guia { grid-template-columns: repeat(5, 1fr); }
+  .normas { grid-template-columns: 1fr 1fr; gap: var(--space-16); }
+  .barra-reserva { display: none; }
+  body.con-barra { padding-bottom: 0; }
+  .con-barra .whatsapp.subir { bottom: var(--space-8); }
+  .whatsapp { right: var(--space-8); bottom: var(--space-8); }
+}

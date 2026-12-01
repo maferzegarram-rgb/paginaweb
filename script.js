@@ -1,3 +1,15 @@
+// ================================================================
+// CONFIGURACIÓN DE CASA PARDO: completa estos datos.
+// Lo que dejes vacío ('') simplemente no se muestra en la página.
+// ================================================================
+const CASA_PARDO = {
+  whatsapp: '',        // tu número con código de país, solo dígitos. Ej: '51987654321'
+  mensajeWhatsapp: 'Hola, quisiera información para reservar en Casa Pardo Miraflores.',
+  precioDesde: '',     // ej: 'S/ 280' o 'USD 75' (se muestra como "Desde S/ 280 por noche")
+  calificacion: '',    // tu nota de Airbnb, ej: '4.95'
+  numeroResenas: '',   // ej: '38'
+};
+
 // Íconos de línea de Casa Pardo (1.5px, sin relleno). Se usan así:
 // <svg class="icono"><use href="#i-wifi"/></svg>
 const ICONOS = {
@@ -76,6 +88,44 @@ if (visor && visor.showModal) {
     if (e.key === 'ArrowRight') mostrar(actual + 1);
   });
   visor.addEventListener('close', () => origen && origen.focus());
+}
+
+// Datos configurables: WhatsApp, precio y calificación
+(() => {
+  const c = CASA_PARDO;
+  if (c.whatsapp) {
+    const url = `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(c.mensajeWhatsapp)}`;
+    document.querySelectorAll('[data-whatsapp]').forEach((a) => { a.href = url; a.hidden = false; });
+    document.querySelectorAll('[data-whatsapp-texto]').forEach((el) => { el.hidden = false; });
+  }
+  if (c.calificacion) {
+    const resenas = c.numeroResenas ? ` · ${c.numeroResenas} reseñas` : '';
+    document.querySelectorAll('[data-calificacion]').forEach((el) => {
+      el.hidden = false;
+      el.innerHTML = el.classList.contains('calificacion')
+        ? `★ ${c.calificacion}<small>en Airbnb${resenas}</small>`
+        : `★ ${c.calificacion} en Airbnb${resenas}`;
+    });
+    document.querySelectorAll('[data-calificacion-corta]').forEach((el) => { el.textContent = `★ ${c.calificacion}${resenas}`; });
+  }
+  if (c.precioDesde) {
+    document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = `Desde ${c.precioDesde} / noche`; });
+  }
+})();
+
+// Barra de reserva fija: aparece al pasar la portada (solo en celular, por CSS)
+const barra = document.querySelector('.barra-reserva');
+const hero = document.querySelector('.hero');
+const botonWa = document.querySelector('.whatsapp');
+if (barra && hero && 'IntersectionObserver' in window) {
+  document.body.classList.add('con-barra');
+  new IntersectionObserver(([e]) => {
+    const mostrar = !e.isIntersecting;
+    barra.classList.toggle('visible', mostrar);
+    barra.setAttribute('aria-hidden', String(!mostrar));
+    barra.querySelector('a').tabIndex = mostrar ? 0 : -1;
+    if (botonWa) botonWa.classList.toggle('subir', mostrar);
+  }).observe(hero);
 }
 
 // Formulario de contacto (demo: todavía no envía a ningún lado)
