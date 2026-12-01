@@ -29,6 +29,9 @@ const ICONOS = {
   balcon: '<path d="M3 11h18M4 11v9M20 11v9M3 20h18M8 11v9M12 11v9M16 11v9"/><path d="M7 11V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v6"/>',
   teclado: '<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9.5 7h.01M12 7h.01M14.5 7h.01M9.5 10h.01M12 10h.01M14.5 10h.01M9.5 13h.01M12 13h.01M14.5 13h.01M12 16.5v1.5"/>',
   parrilla: '<path d="M4 9h16a8 8 0 0 1-16 0z"/><path d="M8 16.5 6 21M16 16.5l2 4.5M9 5c0-1 1-1.5 1-2.5M14 5c0-1 1-1.5 1-2.5"/>',
+  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.5"/>',
+  casa: '<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+  mensaje: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
 };
 document.documentElement.classList.add('js');

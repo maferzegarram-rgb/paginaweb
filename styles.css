@@ -196,10 +196,6 @@ details[open] summary::after { content: "−"; }
   .mapa { height: 440px; }
 }
 @media (min-width: 900px) {
-  .menu-btn { display: none; }
-  .nav-inner { flex-wrap: nowrap; }
-  .menu, .menu.abierto { display: flex; flex-direction: row; align-items: center; width: auto; padding: 0; gap: var(--space-8); }
-  .menu a, .idioma { padding: 0; border: 0; }
   .hero h1 { font: 400 var(--text-display) var(--font-display); }
   .tarjetas { grid-template-columns: repeat(3, 1fr); }
   .servicios li { flex-direction: column; text-align: center; }
@@ -280,4 +276,36 @@ body.con-barra { padding-bottom: 76px; }
 @media (min-width: 720px) {
   .nav .logo img { height: 60px; }
   .anfitriones { grid-template-columns: 1fr 1fr; gap: var(--space-16); align-items: center; }
+}
+
+/* ---------- Redes y canales de contacto ---------- */
+.redes-nav { display: flex; flex-direction: column; }
+.redes-nav a { display: flex; align-items: center; gap: var(--space-2); }
+.redes-nav .icono { width: 20px; height: 20px; }
+.canales { list-style: none; padding: 0; margin: var(--space-8) 0; display: grid; gap: var(--space-4); }
+.canal { display: flex; align-items: center; gap: var(--space-4); min-height: 72px; padding: var(--space-4);
+  border: 1px solid var(--taupe); border-radius: var(--radius-lg); background: var(--marfil); color: var(--carbon);
+  text-decoration: none; transition: border-color .2s, background-color .2s; }
+.canal:hover { border-color: var(--marron-profundo); background: var(--beige-calido); }
+.canal .icono { width: 28px; height: 28px; color: var(--marron-tierra); }
+.canal span { display: flex; flex-direction: column; font: var(--text-pequeno) var(--font-sans); }
+.canal strong { font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; }
+.canal-principal { background: var(--marron-profundo); border-color: var(--marron-profundo); color: var(--marfil); }
+.canal-principal .icono { color: var(--marfil); }
+.canal-principal:hover { background: var(--carbon); border-color: var(--carbon); }
+.canales li[hidden] { display: none; }
+.form-intro { margin-top: var(--space-8); margin-bottom: 0; }
+.redes-pie { list-style: none; padding: 0; margin: var(--space-2) 0 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-8); }
+@media (min-width: 720px) {
+  .canales { grid-template-columns: 1fr 1fr; }
+  .canales li:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .menu-btn { display: none; }
+  .nav-inner { flex-wrap: nowrap; }
+  .menu, .menu.abierto { display: flex; flex-direction: row; align-items: center; width: auto; padding: 0; gap: var(--space-8); }
+  .menu a, .idioma { padding: 0; border: 0; white-space: nowrap; }
+  .redes-nav { flex-direction: row; gap: var(--space-4); }
+  .redes-nav a { padding: 10px 2px; min-height: 44px; }
+  .redes-nav .solo-movil { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
