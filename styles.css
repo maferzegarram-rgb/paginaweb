@@ -309,3 +309,79 @@ body.con-barra { padding-bottom: 76px; }
   .redes-nav a { padding: 10px 2px; min-height: 44px; }
   .redes-nav .solo-movil { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
+
+/* ---------- Campos de formulario compartidos ---------- */
+.campo { display: grid; gap: var(--space-2); min-width: 0; }
+.campo-etiqueta { display: flex; align-items: center; gap: var(--space-2); font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em; color: var(--carbon); }
+.campo-etiqueta .icono { width: 18px; height: 18px; color: var(--marron-tierra); }
+.campo input, .campo select, .campo textarea { width: 100%; min-height: 48px; font: var(--text-cuerpo) var(--font-sans); color: var(--carbon);
+  padding: 10px var(--space-4); background: var(--marfil); border: 1px solid var(--taupe); border-radius: var(--radius-md); }
+.campo textarea { resize: vertical; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: 2px solid var(--marron-profundo); outline-offset: 0; border-color: transparent; }
+.buscador-error { margin: 0; color: var(--marron-profundo); font-weight: 600; font-size: 14px; }
+
+/* ---------- Buscador de fechas bajo la portada ---------- */
+.buscador-wrap { position: relative; z-index: 2; margin-top: calc(-1 * var(--space-8)); }
+.buscador { display: grid; gap: var(--space-4); padding: var(--space-4); background: var(--marfil);
+  border: 1px solid var(--beige-calido); border-radius: var(--radius-lg); box-shadow: 0 1px 2px rgba(52, 51, 47, .06); }
+.buscador .btn { width: 100%; }
+.franja { margin-top: var(--space-8); }
+
+/* ---------- Foto con tarjetas flotantes ---------- */
+.depa-texto .ficha { margin-top: var(--space-8); }
+.composicion { position: relative; margin: 0; }
+.composicion .foto { aspect-ratio: 4 / 5; border-radius: var(--radius-lg); }
+.tarjeta-flotante { position: absolute; display: flex; gap: var(--space-4); align-items: flex-start; max-width: 260px;
+  padding: var(--space-4); background: var(--marfil); border: 1px solid var(--beige-calido); border-radius: var(--radius-lg); }
+.tarjeta-flotante .icono { width: 28px; height: 28px; color: var(--marron-tierra); }
+.tarjeta-flotante p { margin: 0; font: var(--text-pequeno) var(--font-sans); }
+.tarjeta-flotante strong { display: block; font: 400 20px/26px var(--font-display); margin-bottom: 2px; }
+.tf-arriba { top: var(--space-4); left: var(--space-4); }
+.tf-abajo { bottom: var(--space-4); right: var(--space-4); }
+
+/* ---------- Reserva y contacto ---------- */
+.reserva { display: grid; gap: var(--space-8); }
+.reserva-titulo { font: 400 var(--text-titulo-1) var(--font-display); max-width: 16ch; margin-top: var(--space-2); }
+.motivos { list-style: none; padding: 0; margin: var(--space-8) 0; display: grid; gap: var(--space-8); }
+.motivos li { display: flex; gap: var(--space-4); align-items: flex-start; }
+.motivos .icono { flex: none; width: 48px; height: 48px; padding: 11px; color: var(--marron-tierra);
+  border: 1px solid var(--taupe); border-radius: var(--radius-md); }
+.motivos p { margin: 0; }
+.motivos strong { display: block; font: 400 var(--text-titulo-2) var(--font-display); margin-bottom: var(--space-2); }
+.redes-reserva { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); }
+.redes-reserva li[hidden] { display: none; }
+.social-claro { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: var(--marron-profundo);
+  font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em; text-decoration: none; }
+.social-claro:hover { text-decoration: underline; }
+.solicitud { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-8) var(--space-4);
+  background: var(--marfil); border: 1px solid var(--taupe); border-radius: var(--radius-lg); }
+.solicitud-titulo { font: 400 var(--text-titulo-2) var(--font-display); text-transform: uppercase; letter-spacing: .08em; text-align: center; margin-bottom: var(--space-2); }
+.fila { display: grid; gap: var(--space-4); }
+.solicitud .btn { width: 100%; margin-top: var(--space-2); }
+.solicitud-nota { margin: 0; text-align: center; font: var(--text-pequeno) var(--font-sans); }
+
+@media (min-width: 720px) {
+  .buscador { grid-template-columns: 1fr 1fr 1fr auto; align-items: end; padding: var(--space-4) var(--space-8); }
+  .buscador .btn { width: auto; }
+  .buscador-error { grid-column: 1 / -1; }
+  .fila { grid-template-columns: 1fr 1fr; }
+  .solicitud { padding: var(--space-8); }
+  .tf-arriba { top: var(--space-8); left: calc(-1 * var(--space-8)); }
+  .tf-abajo { bottom: var(--space-8); right: calc(-1 * var(--space-4)); }
+}
+@media (min-width: 900px) {
+  .reserva { grid-template-columns: 1fr 1.1fr; gap: var(--space-16); align-items: start; }
+}
+
+/* ---------- Pestañas de la galería ---------- */
+.pestanas { display: flex; gap: var(--space-2); overflow-x: auto; margin: 0 calc(-1 * var(--space-4)) var(--space-8); padding: 0 var(--space-4) var(--space-2);
+  scrollbar-width: none; }
+.pestanas::-webkit-scrollbar { display: none; }
+.pestana { flex: none; min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--taupe); border-radius: 999px; background: transparent;
+  color: var(--carbon); font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em; cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s; }
+.pestana:hover { border-color: var(--marron-profundo); }
+.pestana[aria-selected="true"] { background: var(--marron-profundo); border-color: var(--marron-profundo); color: var(--marfil); }
+.galeria figure[hidden] { display: none; }
+.galeria-nota { margin: var(--space-4) 0 0; font: var(--text-pequeno) var(--font-sans); }
+@media (min-width: 720px) { .pestanas { flex-wrap: wrap; overflow: visible; margin-left: 0; margin-right: 0; padding: 0; } }

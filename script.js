@@ -8,6 +8,7 @@ const CASA_PARDO = {
   precioDesde: '',     // ej: 'S/ 280' o 'USD 75' (se muestra como "Desde S/ 280 por noche")
   calificacion: '',    // tu nota de Airbnb, ej: '4.95'
   numeroResenas: '',   // ej: '38'
+  airbnb: 'https://www.airbnb.com.pe/rooms/1820381652735442313',
 };
 
 // Íconos de línea de Casa Pardo (1.5px, sin relleno). Se usan así:
@@ -32,6 +33,9 @@ const ICONOS = {
   tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.5"/>',
   casa: '<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
   mensaje: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  comedor: '<path d="M4 10h16M6 10v9M18 10v9M9 10V6h6v4"/><path d="M2 14h3M19 14h3"/>',
+  limpieza: '<path d="M9 8h5l1 3v9.5H8V11l1-3z"/><path d="M10 8V5h3l3-1.5M8 14h7"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
 };
 document.documentElement.classList.add('js');
@@ -76,14 +80,15 @@ if (visor && visor.showModal) {
   const mostrar = (i) => {
     actual = (i + fotos.length) % fotos.length;
     const img = fotos[actual];
-    imgVisor.src = img.currentSrc || img.src;
+    imgVisor.src = img.dataset.full || img.currentSrc || img.src;
     imgVisor.alt = img.alt;
     pie.textContent = `${img.alt} · ${actual + 1} de ${fotos.length}`;
   };
   document.querySelectorAll('[data-galeria]').forEach((galeria) => {
-    const imgs = [...galeria.querySelectorAll('.foto-btn img')];
-    galeria.querySelectorAll('.foto-btn').forEach((btn, i) => btn.addEventListener('click', () => {
-      fotos = imgs; origen = btn; mostrar(i); visor.showModal();
+    galeria.querySelectorAll('.foto-btn').forEach((btn) => btn.addEventListener('click', () => {
+      // Solo las fotos visibles (respeta la pestaña elegida)
+      fotos = [...galeria.querySelectorAll('figure:not([hidden]) .foto-btn img')];
+      origen = btn; mostrar(fotos.indexOf(btn.querySelector('img'))); visor.showModal();
     }));
   });
   visor.querySelector('.visor-cerrar').addEventListener('click', () => visor.close());
@@ -135,12 +140,66 @@ if (barra && hero && 'IntersectionObserver' in window) {
   }).observe(hero);
 }
 
-// Formulario de contacto (demo: todavía no envía a ningún lado)
-const form = document.getElementById('form');
-if (form) {
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    document.getElementById('ok').hidden = false;
-    form.reset();
+// Galería por ambientes: pestañas que filtran las fotos
+document.querySelectorAll('[data-filtrable]').forEach((galeria) => {
+  const pestanas = [...document.querySelectorAll('.pestana')];
+  const figuras = [...galeria.querySelectorAll('figure')];
+  const nota = galeria.parentElement.querySelector('.galeria-nota');
+  const filtrar = (cat) => {
+    let n = 0;
+    figuras.forEach((f) => {
+      const ok = f.dataset.cat.split(' ').includes(cat);
+      f.hidden = !ok; f.classList.remove('grande');
+      if (ok && n++ === 0) f.classList.add('grande');
+    });
+    pestanas.forEach((p) => p.setAttribute('aria-selected', String(p.dataset.filtro === cat)));
+    if (nota) nota.textContent = `${n} fotos · toca una para verla en grande`;
+  };
+  pestanas.forEach((p) => p.addEventListener('click', () => filtrar(p.dataset.filtro)));
+  filtrar('destacadas');
+});
+
+// Reserva: el buscador y la solicitud llevan a Airbnb con las fechas (o a WhatsApp si está configurado)
+(() => {
+  const hoy = new Date();
+  const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const fechaLarga = (v) => new Date(v + 'T12:00:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'long' });
+  document.querySelectorAll('[data-reserva]').forEach((form) => {
+    const llegada = form.elements.llegada;
+    const salida = form.elements.salida;
+    const error = form.querySelector('.buscador-error');
+    llegada.min = iso(hoy);
+    salida.min = iso(new Date(hoy.getTime() + 864e5));
+    llegada.addEventListener('change', () => {
+      if (!llegada.value) return;
+      const siguiente = iso(new Date(new Date(llegada.value + 'T12:00:00').getTime() + 864e5));
+      salida.min = siguiente;
+      if (!salida.value || salida.value <= llegada.value) salida.value = siguiente;
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (salida.value <= llegada.value) {
+        error.textContent = 'La salida debe ser después de la llegada.';
+        error.hidden = false; salida.focus(); return;
+      }
+      error.hidden = true;
+      const n = form.elements.huespedes.value;
+      if (form.hasAttribute('data-solicitud') && CASA_PARDO.whatsapp) {
+        const nombre = form.elements.nombre.value.trim();
+        const comentario = form.elements.comentario.value.trim();
+        const texto = `Hola, soy ${nombre || 'un huésped interesado'}. Quisiera reservar Casa Pardo Miraflores del ${fechaLarga(llegada.value)} al ${fechaLarga(salida.value)} para ${n} ${n === '1' ? 'huésped' : 'huéspedes'}.` + (comentario ? ` ${comentario}` : '');
+        window.open(`https://wa.me/${CASA_PARDO.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+        return;
+      }
+      const url = `${CASA_PARDO.airbnb}?check_in=${llegada.value}&check_out=${salida.value}&adults=${n}`;
+      window.open(url, '_blank', 'noopener');
+    });
   });
-}
+  // Con WhatsApp configurado, la solicitud se envía por WhatsApp
+  if (CASA_PARDO.whatsapp) {
+    const boton = document.querySelector('[data-solicitud-boton]');
+    const nota = document.querySelector('[data-solicitud-nota]');
+    if (boton) boton.textContent = 'Enviar solicitud por WhatsApp';
+    if (nota) nota.textContent = 'Te respondemos en menos de una hora. La reserva se confirma y se paga por Airbnb.';
+  }
+})();

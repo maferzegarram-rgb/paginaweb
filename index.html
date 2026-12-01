@@ -23,7 +23,7 @@
         <a href="#edificio">El edificio</a>
         <a href="#ubicacion">Ubicación</a>
         <a href="#barrio">Tu Miraflores</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#contacto">Reservar</a>
         <span class="redes-nav">
           <a href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener" aria-label="Instagram de Casa Pardo"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg><span class="solo-movil">Instagram</span></a>
           <a href="https://www.tiktok.com/@casapardo669" target="_blank" rel="noopener" aria-label="TikTok de Casa Pardo"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg><span class="solo-movil">TikTok</span></a>
@@ -47,11 +47,31 @@
         <p class="hero-texto">Un departamento sereno y luminoso, con aire acondicionado en los cuartos, balcón privado y piscina en la azotea con vista al mar. Todo pensado para que llegues y te sientas en casa.</p>
         <div class="acciones">
           <a href="https://www.airbnb.com.pe/rooms/1820381652735442313" class="btn btn-primario" target="_blank" rel="noopener">Reserva ahora</a>
-          <a href="#galeria" class="btn btn-secundario">Ver galería</a>
+          <a href="#galeria" class="btn btn-secundario">Ver fotos</a>
         </div>
         <p class="hero-calificacion" data-calificacion hidden></p>
       </div>
     </section>
+
+    <!-- BUSCADOR DE FECHAS: abre Airbnb con las fechas elegidas -->
+    <div class="wrap buscador-wrap">
+      <form class="buscador" data-reserva aria-label="Ver disponibilidad">
+        <label class="campo">
+          <span class="campo-etiqueta"><svg class="icono" aria-hidden="true"><use href="#i-calendario"/></svg>Llegada</span>
+          <input type="date" name="llegada" required>
+        </label>
+        <label class="campo">
+          <span class="campo-etiqueta"><svg class="icono" aria-hidden="true"><use href="#i-calendario"/></svg>Salida</span>
+          <input type="date" name="salida" required>
+        </label>
+        <label class="campo">
+          <span class="campo-etiqueta"><svg class="icono" aria-hidden="true"><use href="#i-huespedes"/></svg>Huéspedes</span>
+          <select name="huespedes"><option value="1">1 huésped</option><option value="2" selected>2 huéspedes</option><option value="3">3 huéspedes</option><option value="4">4 huéspedes</option></select>
+        </label>
+        <button class="btn btn-primario" type="submit">Ver disponibilidad</button>
+        <p class="buscador-error" role="alert" hidden></p>
+      </form>
+    </div>
 
     <!-- FRANJA DE DATOS -->
     <section class="franja" aria-label="Datos del departamento">
@@ -70,34 +90,89 @@
       <div class="depa">
         <div class="depa-texto">
           <p class="revelar">Un espacio sereno en tonos crema y madera, con luz natural y vista a la ciudad. La sala tiene sofá amplio, Smart TV y una pared de listones con luz cálida para las noches. El comedor se abre a la cocina, equipada con horno, cocina a gas, refrigeradora y todo lo necesario para cocinar como en casa.</p>
-          <p class="revelar">Dos dormitorios, uno con cama queen y otro con cama king, con almohadas y mantas adicionales, cortinas opacas y espacio para guardar tu ropa. Dos baños completos con agua caliente, secadora de pelo, champú, acondicionador y jabón. Además, balcón privado, zona de trabajo, lavadora y secadora. Ideal para familias, parejas o amigos que buscan tranquilidad sin alejarse de todo.</p>
+          <p class="revelar">Dos dormitorios, uno con cama queen y otro con cama king, con almohadas y mantas adicionales, cortinas opacas y espacio para guardar tu ropa. Dos baños completos con agua caliente, secadora de pelo, champú, acondicionador y jabón. Además, cocina equipada, comedor, balcón privado, zona de trabajo y clóset de lavado con lavaseca. Ideal para familias, parejas o amigos que buscan tranquilidad sin alejarse de todo.</p>
+          <dl class="ficha revelar">
+            <div><dt>Dormitorios</dt><dd>Principal y secundario: una cama king y una queen</dd></div>
+            <div><dt>Baños</dt><dd>Principal y secundario, completos, con secadora de pelo y amenities</dd></div>
+            <div><dt>Clima</dt><dd>Aire acondicionado en los cuartos. Pronto, equipos nuevos con calefacción.</dd></div>
+            <div><dt>Ambientes</dt><dd>Sala-comedor, cocina equipada y balcón privado</dd></div>
+            <div><dt>Lavandería</dt><dd>Clóset de lavado con lavaseca</dd></div>
+            <div><dt>Capacidad</dt><dd>Hasta 4 huéspedes</dd></div>
+            <div><dt>Llegada</dt><dd>Autónoma, con cerradura inteligente</dd></div>
+            <div><dt>Seguridad</dt><dd>Seguridad 24 horas y cámara de vigilancia afuera del departamento</dd></div>
+            <div><dt>Edificio</dt><dd>Diseñado por Reusche + Reyna Atelier</dd></div>
+          </dl>
         </div>
-        <dl class="ficha revelar">
-          <div><dt>Dormitorios</dt><dd>2: una cama queen y una cama king</dd></div>
-          <div><dt>Baños</dt><dd>2 completos, con secadora de pelo y amenities</dd></div>
-          <div><dt>Clima</dt><dd>Aire acondicionado en los cuartos. Pronto, equipos nuevos con calefacción.</dd></div>
-          <div><dt>Ambientes</dt><dd>Sala, comedor, cocina equipada y balcón privado</dd></div>
-          <div><dt>Lavandería</dt><dd>Lavadora y secadora</dd></div>
-          <div><dt>Capacidad</dt><dd>Hasta 4 huéspedes</dd></div>
-          <div><dt>Llegada</dt><dd>Autónoma, con cerradura con teclado</dd></div>
-          <div><dt>Edificio</dt><dd>Diseñado por Reusche + Reyna Atelier</dd></div>
-        </dl>
+        <figure class="composicion revelar">
+          <img class="foto" src="img/fotos/habitacion-1-1.webp" alt="Dormitorio con cama queen y cabecera tapizada" width="720" height="960" loading="lazy">
+          <div class="tarjeta-flotante tf-arriba">
+            <svg class="icono" aria-hidden="true"><use href="#i-ubicacion"/></svg>
+            <p><strong>Ubicación</strong>A 10 minutos a pie del Parque Kennedy</p>
+          </div>
+          <div class="tarjeta-flotante tf-abajo">
+            <svg class="icono" aria-hidden="true"><use href="#i-aire"/></svg>
+            <p><strong>Confort</strong>Aire acondicionado en los cuartos</p>
+          </div>
+        </figure>
       </div>
     </section>
 
     <section id="galeria" class="seccion wrap">
-      <h2 class="titulo-seccion revelar">Galería</h2>
-      <div class="galeria" data-galeria>
-        <figure class="grande revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-sala-calida.webp" alt="Sala con pared de listones iluminada y Smart TV" width="1000" height="1333" loading="lazy"></button></figure>
-        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-comedor.webp" alt="Comedor para cuatro junto a la cocina" width="1000" height="1333" loading="lazy"></button></figure>
-        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-dormitorio.webp" alt="Dormitorio con cama, cojines tierra y aire acondicionado" width="1000" height="1333" loading="lazy"></button></figure>
-        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-cocina.webp" alt="Cocina equipada con horno y cocina a gas" width="1000" height="1333" loading="lazy"></button></figure>
-        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-dormitorio-2.webp" alt="Segundo dormitorio con cabecera tapizada" width="1000" height="1333" loading="lazy"></button></figure>
-        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-sala-vertical.webp" alt="Vista de la sala hacia el ventanal" width="1000" height="1333" loading="lazy"></button></figure>
-        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/depa-bano.webp" alt="Baño con espejo iluminado y ducha de vidrio" width="1000" height="1333" loading="lazy"></button></figure>
-        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/edificio-piscina.webp" alt="Piscina en la azotea del edificio" width="1000" height="1333" loading="lazy"></button></figure>
-        <figure class="revelar"><button class="foto-btn" type="button"><img class="foto" src="img/edificio-vista-mar.webp" alt="Vista al mar desde la azotea" width="1000" height="1333" loading="lazy"></button></figure>
+      <h2 class="titulo-seccion revelar">Recorrido por ambientes</h2>
+      <div class="pestanas" role="tablist" aria-label="Filtrar fotos por ambiente">
+          <button type="button" role="tab" class="pestana" data-filtro="destacadas" aria-selected="true">Destacadas</button>
+          <button type="button" role="tab" class="pestana" data-filtro="sala" aria-selected="false">Sala</button>
+          <button type="button" role="tab" class="pestana" data-filtro="cocina" aria-selected="false">Cocina y comedor</button>
+          <button type="button" role="tab" class="pestana" data-filtro="dormitorios" aria-selected="false">Dormitorios</button>
+          <button type="button" role="tab" class="pestana" data-filtro="banos" aria-selected="false">Baños</button>
+          <button type="button" role="tab" class="pestana" data-filtro="trabajo" aria-selected="false">Trabajo y balcón</button>
+          <button type="button" role="tab" class="pestana" data-filtro="edificio" aria-selected="false">Edificio</button>
       </div>
+      <div class="galeria" data-galeria data-filtrable>
+        <figure data-cat="destacadas sala"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/sala-1.webp" data-full="img/fotos/grande/sala-1.webp" alt="Sala con sofá crema, pared de listones y ventanal hacia Miraflores" width="720" height="540" loading="lazy"></button></figure>
+        <figure data-cat="sala"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/sala-2.webp" data-full="img/fotos/grande/sala-2.webp" alt="Sala con la pared de listones iluminada en luz cálida" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="sala"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/sala-4.webp" data-full="img/fotos/grande/sala-4.webp" alt="Vista amplia de la sala y el ventanal" width="720" height="540" loading="lazy"></button></figure>
+        <figure data-cat="destacadas sala"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/sala-6.webp" data-full="img/fotos/grande/sala-6.webp" alt="Sala con Smart TV y luz cálida" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="destacadas cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/cocina-completa-1.webp" data-full="img/fotos/grande/cocina-completa-1.webp" alt="Sala-comedor junto a la cocina equipada" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/cocina-completa-2.webp" data-full="img/fotos/grande/cocina-completa-2.webp" alt="Cocina con cafetera, licuadora, hervidor y copas" width="720" height="1280" loading="lazy"></button></figure>
+        <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/cocina-completa-4.webp" data-full="img/fotos/grande/cocina-completa-4.webp" alt="Cocina y sala-comedor con vista a la ciudad" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/comedor-2.webp" data-full="img/fotos/grande/comedor-2.webp" alt="Comedor para cuatro personas" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/comedor-3.webp" data-full="img/fotos/grande/comedor-3.webp" alt="Detalle de bienvenida en la mesa del comedor" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="destacadas dormitorios"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/habitacion-1-1.webp" data-full="img/fotos/grande/habitacion-1-1.webp" alt="Dormitorio con cama queen y cabecera tapizada" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="dormitorios"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/habitacion-1-2.webp" data-full="img/fotos/grande/habitacion-1-2.webp" alt="Cama queen con toallas y cojines tierra" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="dormitorios"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/habitacion-1-4.webp" data-full="img/fotos/grande/habitacion-1-4.webp" alt="Dormitorio queen con televisor" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="dormitorios"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/habitacion-1-5.webp" data-full="img/fotos/grande/habitacion-1-5.webp" alt="Aire acondicionado en el dormitorio queen" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="destacadas dormitorios"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/habitacion-2-1.webp" data-full="img/fotos/grande/habitacion-2-1.webp" alt="Dormitorio con cama king" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="dormitorios"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/habitacion-2-3.webp" data-full="img/fotos/grande/habitacion-2-3.webp" alt="Cama king con mesas de noche" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="dormitorios"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/habitacion-2-4.webp" data-full="img/fotos/grande/habitacion-2-4.webp" alt="Dormitorio king con aire acondicionado" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="banos"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/bano-completo-1-1.webp" data-full="img/fotos/grande/bano-completo-1-1.webp" alt="Baño principal con espejo iluminado" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="banos"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/bano-completo-1-2.webp" data-full="img/fotos/grande/bano-completo-1-2.webp" alt="Ducha con mampara de vidrio" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="destacadas banos"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/bano-completo-1-4.webp" data-full="img/fotos/grande/bano-completo-1-4.webp" alt="Lavamanos con espejo de luz LED" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="banos"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/bano-completo-2-1.webp" data-full="img/fotos/grande/bano-completo-2-1.webp" alt="Baño secundario" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="banos"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/bano-completo-2-3.webp" data-full="img/fotos/grande/bano-completo-2-3.webp" alt="Baño secundario con espejo iluminado y plantas" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="trabajo"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/area-de-trabajo-1.webp" data-full="img/fotos/grande/area-de-trabajo-1.webp" alt="Coworking del edificio" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="destacadas trabajo"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/area-de-trabajo-2.webp" data-full="img/fotos/grande/area-de-trabajo-2.webp" alt="Coworking con sillones y mesa de trabajo" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="trabajo"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/area-de-trabajo-4.webp" data-full="img/fotos/grande/area-de-trabajo-4.webp" alt="Sala de reuniones del coworking" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="trabajo"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/balcon-2.webp" data-full="img/fotos/grande/balcon-2.webp" alt="Vista desde el balcón al atardecer" width="720" height="1280" loading="lazy"></button></figure>
+        <figure data-cat="trabajo"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/balcon-3.webp" data-full="img/fotos/grande/balcon-3.webp" alt="Vista de la Av. José Pardo desde el balcón" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="destacadas edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/piscina-2.webp" data-full="img/fotos/grande/piscina-2.webp" alt="Piscina en la azotea al atardecer" width="720" height="1074" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/piscina-3.webp" data-full="img/fotos/grande/piscina-3.webp" alt="Piscina de la azotea durante el día" width="720" height="966" loading="lazy"></button></figure>
+        <figure data-cat="destacadas edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/piscina-4.webp" data-full="img/fotos/grande/piscina-4.webp" alt="Camastros junto a la piscina" width="720" height="540" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/piscina-6.webp" data-full="img/fotos/grande/piscina-6.webp" alt="Piscina con vista a la ciudad" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/piscina-8.webp" data-full="img/fotos/grande/piscina-8.webp" alt="Piscina iluminada de noche" width="720" height="540" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/terraza-1.webp" data-full="img/fotos/grande/terraza-1.webp" alt="Zona de picnic con césped y sofá" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/terraza-2.webp" data-full="img/fotos/grande/terraza-2.webp" alt="Vista al mar desde el último piso" width="720" height="1280" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/terraza-3.webp" data-full="img/fotos/grande/terraza-3.webp" alt="Terraza común" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-1.webp" data-full="img/fotos/grande/fotos-adicionales-1.webp" alt="Zona de parrilla con mesa compartida" width="720" height="954" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-4.webp" data-full="img/fotos/grande/fotos-adicionales-4.webp" alt="Jardín interno con iluminación cálida" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-6.webp" data-full="img/fotos/grande/fotos-adicionales-6.webp" alt="Lobby del edificio" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-7.webp" data-full="img/fotos/grande/fotos-adicionales-7.webp" alt="Ingreso del edificio" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-10.webp" data-full="img/fotos/grande/fotos-adicionales-10.webp" alt="Zona de picnic con plantas" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/gimnasio-1.webp" data-full="img/fotos/grande/gimnasio-1.webp" alt="Gimnasio del edificio" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="edificio"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/gimnasio-2.webp" data-full="img/fotos/grande/gimnasio-2.webp" alt="Equipamiento del gimnasio" width="720" height="960" loading="lazy"></button></figure>
+        <figure data-cat="cocina"><button class="foto-btn" type="button"><img class="foto" src="img/fotos/area-de-lavado-1.webp" data-full="img/fotos/grande/area-de-lavado-1.webp" alt="Clóset de lavado con lavaseca" width="720" height="960" loading="lazy"></button></figure>
+      </div>
+      <p class="galeria-nota">42 fotos · toca una para verla en grande</p>
     </section>
 
     <section class="seccion fondo-beige">
@@ -109,7 +184,9 @@
           <li><svg class="icono" aria-hidden="true"><use href="#i-coworking"/></svg>Zona de trabajo</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-tv"/></svg>Smart TV</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-cocina"/></svg>Cocina equipada</li>
-          <li><svg class="icono" aria-hidden="true"><use href="#i-lavanderia"/></svg>Lavadora y secadora</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-comedor"/></svg>Comedor</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-lavanderia"/></svg>Lavaseca</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-limpieza"/></svg>Clóset de lavado</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-balcon"/></svg>Balcón privado</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-teclado"/></svg>Llegada autónoma</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-piscina"/></svg>Piscina</li>
@@ -127,46 +204,46 @@
         <p class="intro revelar">Un edificio nuevo, diseñado por el estudio Reusche + Reyna Atelier, con áreas comunes en el primer y el último piso: espacios para nadar, entrenar, trabajar o simplemente mirar el atardecer sobre el mar.</p>
         <div class="mosaico" data-galeria>
           <figure class="revelar destacado">
-            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-piscina-atardecer.webp" alt="Piscina en la azotea al atardecer con vista al mar de Miraflores" width="900" height="1600" loading="lazy"></button>
-            <figcaption>Piscina en la azotea</figcaption>
+            <button class="foto-btn" type="button"><img class="foto" src="img/fotos/piscina-2.webp" data-full="img/fotos/grande/piscina-2.webp" alt="Piscina en la azotea al atardecer, con vista al mar" width="720" height="1074" loading="lazy"></button>
+            <figcaption>Piscina</figcaption>
           </figure>
           <figure class="revelar">
-            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-lounge.webp" alt="Lounge del edificio con sillones y plantas" width="1000" height="1333" loading="lazy"></button>
-            <figcaption>Lounge</figcaption>
+            <button class="foto-btn" type="button"><img class="foto" src="img/fotos/area-de-trabajo-2.webp" data-full="img/fotos/grande/area-de-trabajo-2.webp" alt="Coworking con sillones y mesa de trabajo" width="720" height="960" loading="lazy"></button>
+            <figcaption>Coworking</figcaption>
           </figure>
           <figure class="revelar">
-            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-terraza.webp" alt="Terraza con césped, sofá y cojines" width="1000" height="1333" loading="lazy"></button>
-            <figcaption>Terraza</figcaption>
+            <button class="foto-btn" type="button"><img class="foto" src="img/fotos/terraza-1.webp" data-full="img/fotos/grande/terraza-1.webp" alt="Zona de picnic con césped, sofá y cojines" width="720" height="960" loading="lazy"></button>
+            <figcaption>Zona de picnic</figcaption>
           </figure>
           <figure class="revelar">
-            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-zona-social.webp" alt="Zona social con cocina y mesa para compartir" width="1000" height="1333" loading="lazy"></button>
-            <figcaption>Zona social</figcaption>
+            <button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-1.webp" data-full="img/fotos/grande/fotos-adicionales-1.webp" alt="Zona de parrilla con cocina y mesa compartida" width="720" height="954" loading="lazy"></button>
+            <figcaption>Zona de parrilla</figcaption>
           </figure>
           <figure class="revelar">
-            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-gimnasio.webp" alt="Gimnasio del edificio" width="1000" height="1333" loading="lazy"></button>
+            <button class="foto-btn" type="button"><img class="foto" src="img/fotos/gimnasio-1.webp" data-full="img/fotos/grande/gimnasio-1.webp" alt="Gimnasio del edificio" width="720" height="960" loading="lazy"></button>
             <figcaption>Gimnasio</figcaption>
           </figure>
           <figure class="revelar">
-            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-jardin.webp" alt="Jardín interior con árbol e iluminación cálida" width="1000" height="1333" loading="lazy"></button>
-            <figcaption>Jardín</figcaption>
+            <button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-4.webp" data-full="img/fotos/grande/fotos-adicionales-4.webp" alt="Jardín interno con iluminación cálida" width="720" height="960" loading="lazy"></button>
+            <figcaption>Jardín interno</figcaption>
           </figure>
           <figure class="revelar">
-            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-vista-mar.webp" alt="Vista al mar de Miraflores desde la azotea" width="1000" height="1333" loading="lazy"></button>
-            <figcaption>Vista al mar</figcaption>
+            <button class="foto-btn" type="button"><img class="foto" src="img/fotos/terraza-3.webp" data-full="img/fotos/grande/terraza-3.webp" alt="Terraza común con bancas" width="720" height="960" loading="lazy"></button>
+            <figcaption>Terraza común</figcaption>
           </figure>
           <figure class="revelar">
-            <button class="foto-btn" type="button"><img class="foto" src="img/edificio-piscina.webp" alt="Piscina de la azotea durante el día" width="1000" height="1333" loading="lazy"></button>
-            <figcaption>Piscina de día</figcaption>
+            <button class="foto-btn" type="button"><img class="foto" src="img/fotos/fotos-adicionales-6.webp" data-full="img/fotos/grande/fotos-adicionales-6.webp" alt="Lobby del edificio" width="720" height="960" loading="lazy"></button>
+            <figcaption>Lobby</figcaption>
           </figure>
         </div>
         <div class="niveles">
           <div class="nivel revelar">
             <p class="etiqueta">Primer piso</p>
-            <ul><li>Lobby con recepción</li><li>Jardín interior</li><li>Coworking</li><li>Gimnasio</li></ul>
+            <ul><li>Lobby</li><li>Jardín interno</li><li>Coworking</li><li>Gimnasio</li></ul>
           </div>
           <div class="nivel revelar">
-            <p class="etiqueta">Azotea</p>
-            <ul><li>Piscina con vista al mar</li><li>Terraza común</li><li>Zona de parrilla y picnic</li><li>Lavandería</li></ul>
+            <p class="etiqueta">Último piso</p>
+            <ul><li>Piscina con vista al mar</li><li>Zona de picnic</li><li>Terraza común</li><li>Zona de parrilla</li><li>Lavandería</li></ul>
           </div>
         </div>
       </div>
@@ -230,9 +307,10 @@
             <p class="etiqueta">Tu llegada</p>
             <ul>
               <li><strong>Check-in</strong> desde las 3:00 p. m.</li>
-              <li><strong>Llegada autónoma</strong> con cerradura con teclado: entras a tu hora, sin esperar a nadie.</li>
+              <li><strong>Llegada autónoma</strong> con cerradura inteligente: entras a tu hora, sin esperar a nadie.</li>
               <li>Antes de tu viaje te enviamos las instrucciones de llegada y la clave del wifi.</li>
               <li>El edificio cuenta con seguridad las 24 horas.</li>
+              <li>Hay una cámara de vigilancia afuera del departamento, en el ingreso. Dentro del departamento no hay cámaras.</li>
             </ul>
           </div>
           <div class="revelar">
@@ -270,12 +348,49 @@
       </div>
     </section>
 
+    <!-- RESERVA Y CONTACTO -->
+    <section id="contacto" class="seccion fondo-beige">
+      <div class="wrap reserva">
+        <div class="reserva-intro">
+          <p class="etiqueta revelar">Reserva y contacto</p>
+          <h2 class="reserva-titulo revelar">Tu estadía en Miraflores empieza aquí</h2>
+          <ul class="motivos">
+            <li class="revelar"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg><p><strong>Atención cercana</strong>Respondemos en menos de una hora y te ayudamos a planear tu estadía.</p></li>
+            <li class="revelar"><svg class="icono" aria-hidden="true"><use href="#i-teclado"/></svg><p><strong>Llegada autónoma</strong>Cerradura inteligente: entras a tu hora, sin esperar a nadie.</p></li>
+            <li class="revelar"><svg class="icono" aria-hidden="true"><use href="#i-seguridad"/></svg><p><strong>Reserva segura</strong>Pagas a través de Airbnb, con su protección para huéspedes.</p></li>
+          </ul>
+          <ul class="redes-reserva">
+            <li><a class="social-claro" href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
+            <li><a class="social-claro" href="https://www.tiktok.com/@casapardo669" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></li>
+            <li data-whatsapp-texto hidden><a class="social-claro" data-whatsapp target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>WhatsApp</a></li>
+          </ul>
+        </div>
+        <form class="solicitud revelar" data-reserva data-solicitud>
+          <h3 class="solicitud-titulo">Solicitud de reserva</h3>
+          <div class="fila">
+            <label class="campo"><span class="campo-etiqueta">Llegada</span><input type="date" name="llegada" required></label>
+            <label class="campo"><span class="campo-etiqueta">Salida</span><input type="date" name="salida" required></label>
+          </div>
+          <div class="fila">
+            <label class="campo"><span class="campo-etiqueta">Huéspedes</span>
+              <select name="huespedes"><option value="1">1 huésped</option><option value="2" selected>2 huéspedes</option><option value="3">3 huéspedes</option><option value="4">4 huéspedes</option></select>
+            </label>
+            <label class="campo"><span class="campo-etiqueta">Nombre</span><input name="nombre" autocomplete="given-name" placeholder="Tu nombre"></label>
+          </div>
+          <label class="campo"><span class="campo-etiqueta">Comentario</span><textarea name="comentario" rows="3" placeholder="¿Alguna petición especial?"></textarea></label>
+          <button class="btn btn-primario" type="submit" data-solicitud-boton>Ver disponibilidad en Airbnb</button>
+          <p class="solicitud-nota" data-solicitud-nota>Te llevamos a nuestro anuncio de Airbnb con tus fechas listas.</p>
+          <p class="buscador-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
     <!-- PREGUNTAS FRECUENTES -->
-    <section id="preguntas" class="seccion fondo-beige"><div class="wrap angosto">
+    <section id="preguntas" class="seccion"><div class="wrap angosto">
       <h2 class="titulo-seccion revelar">Preguntas frecuentes</h2>
       <details>
         <summary>¿Cómo es la llegada?</summary>
-        <p>El check-in es desde las 3:00 p. m. y la llegada es autónoma, con cerradura con teclado. Antes de tu viaje te enviamos las instrucciones. El horario de salida lo ves en tu reserva de Airbnb.</p>
+        <p>El check-in es desde las 3:00 p. m. y la llegada es autónoma, con cerradura inteligente. Antes de tu viaje te enviamos las instrucciones. El horario de salida lo ves en tu reserva de Airbnb.</p>
       </details>
       <details>
         <summary>¿Cómo reservo?</summary>
@@ -296,39 +411,6 @@
     </div>
     </section>
 
-    <!-- CONTACTO -->
-    <section id="contacto" class="seccion">
-      <div class="wrap angosto">
-        <h2 class="titulo-seccion">Contacto</h2>
-        <p>Cuéntanos tus fechas y resolvemos tus dudas antes de reservar. Reserva directo en Airbnb o escríbenos por redes: respondemos en menos de una hora.</p>
-        <ul class="canales">
-          <li><a class="canal canal-principal" href="https://www.airbnb.com.pe/rooms/1820381652735442313" target="_blank" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-casa"/></svg>
-            <span><strong>Reserva en Airbnb</strong>Disponibilidad y precios de tus fechas</span>
-          </a></li>
-          <li data-whatsapp-texto hidden><a class="canal" data-whatsapp target="_blank" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>
-            <span><strong>WhatsApp</strong>Escríbenos directo</span>
-          </a></li>
-          <li><a class="canal" href="https://www.instagram.com/casapardo669/" target="_blank" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg>
-            <span><strong>Instagram</strong>@casapardo669</span>
-          </a></li>
-          <li><a class="canal" href="https://www.tiktok.com/@casapardo669" target="_blank" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg>
-            <span><strong>TikTok</strong>@casapardo669</span>
-          </a></li>
-        </ul>
-        <p class="form-intro">O déjanos un mensaje:</p>
-        <form id="form" class="form">
-          <label>Nombre<input name="nombre" autocomplete="name" required></label>
-          <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
-          <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
-          <button class="btn btn-primario" type="submit">Enviar</button>
-          <p id="ok" class="ok" role="status" hidden>Gracias. Te responderemos pronto.</p>
-        </form>
-      </div>
-    </section>
   </main>
 
   <!-- Barra de reserva fija (celular) -->
