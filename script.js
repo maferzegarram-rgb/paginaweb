@@ -156,8 +156,35 @@ document.querySelectorAll('[data-filtrable]').forEach((galeria) => {
     if (nota) nota.textContent = `${n} fotos · toca una para verla en grande`;
   };
   pestanas.forEach((p) => p.addEventListener('click', () => filtrar(p.dataset.filtro)));
+  // Las tarjetas de ambientes abren la galería en su pestaña
+  document.querySelectorAll('[data-ir-filtro]').forEach((a) => a.addEventListener('click', () => filtrar(a.dataset.irFiltro)));
+  // Flechas del teclado para moverse entre pestañas
+  pestanas.forEach((p, i) => p.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    const sig = pestanas[(i + d + pestanas.length) % pestanas.length];
+    sig.focus(); filtrar(sig.dataset.filtro);
+  }));
   filtrar('destacadas');
 });
+
+// Portada: fotos que se alternan (se detiene si el usuario prefiere menos movimiento)
+(() => {
+  const carrusel = document.querySelector('[data-carrusel]');
+  if (!carrusel) return;
+  const slides = [...carrusel.querySelectorAll('.hero-slide')];
+  const puntos = [...document.querySelectorAll('.puntos button')];
+  let actual = 0; let timer;
+  const ir = (i) => {
+    actual = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('activa', k === actual));
+    puntos.forEach((p, k) => p.toggleAttribute('aria-current', k === actual));
+  };
+  const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const iniciar = () => { if (!reducir) { clearInterval(timer); timer = setInterval(() => ir(actual + 1), 6000); } };
+  puntos.forEach((p, k) => p.addEventListener('click', () => { ir(k); iniciar(); }));
+  iniciar();
+})();
 
 // Reserva: el buscador y la solicitud llevan a Airbnb con las fechas (o a WhatsApp si está configurado)
 (() => {
