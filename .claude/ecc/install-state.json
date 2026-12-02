@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "ecc.install.v1",
+  "installedAt": "2026-12-02T14:48:02.319Z",
+  "target": {
+    "id": "claude-project",
+    "target": "claude-project",
+    "kind": "project",
+    "root": "/home/user/paginaweb/.claude",
+    "installStatePath": "/home/user/paginaweb/.claude/ecc/install-state.json"
+  },
+  "request": {
+    "profile": null,
+    "modules": [],
+    "includeComponents": [
+      "skill:accessibility",
+      "skill:seo",
+      "skill:frontend-design-direction",
+      "skill:browser-qa",
+      "skill:e2e-testing",
+      "skill:design-system"
+    ],
+    "excludeComponents": [],
+    "legacyLanguages": [],
+    "legacyMode": false,
+    "hookConsent": null,
+    "trust": false,
+    "consentMcp": []
+  },
+  "resolution": {
+    "selectedModules": [
+      "skill-accessibility",
+      "skill-browser-qa",
+      "skill-design-system",
+      "skill-e2e-testing",
+      "skill-frontend-design-direction",
+      "skill-seo"
+    ],
+    "skippedModules": []
+  },
+  "source": {
+    "repoVersion": "2.2.3",
+    "repoUrl": null,
+    "repoCommit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "manifestVersion": 1
+  },
+  "operations": [
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-accessibility",
+      "sourcePath": "/tmp/claude-0/-home-user-paginaweb/f74b9f95-fc59-519b-a18e-bae43a3df481/scratchpad/ecc-src/skills/accessibility/SKILL.md",
+      "sourceRelativePath": "skills/accessibility/SKILL.md",
+      "destinationPath": "/home/user/paginaweb/.claude/skills/accessibility/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "09910fdadf0d7e6ce8a40708f02909491b22a1964aa5f71f7fa3258921c6d300"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-browser-qa",
+      "sourcePath": "/tmp/claude-0/-home-user-paginaweb/f74b9f95-fc59-519b-a18e-bae43a3df481/scratchpad/ecc-src/skills/browser-qa/SKILL.md",
+      "sourceRelativePath": "skills/browser-qa/SKILL.md",
+      "destinationPath": "/home/user/paginaweb/.claude/skills/browser-qa/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "6226f5fb711aca989a3c7fec9e0eeab15049741b54dc5bbe4165fc95a1e1d967"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-design-system",
+      "sourcePath": "/tmp/claude-0/-home-user-paginaweb/f74b9f95-fc59-519b-a18e-bae43a3df481/scratchpad/ecc-src/skills/design-system/SKILL.md",
+      "sourceRelativePath": "skills/design-system/SKILL.md",
+      "destinationPath": "/home/user/paginaweb/.claude/skills/design-system/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "1969e4cb6cd13cdafff5f84353047d6e55cebc24e1a595ec48e6e2c666f3d8b1"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-e2e-testing",
+      "sourcePath": "/tmp/claude-0/-home-user-paginaweb/f74b9f95-fc59-519b-a18e-bae43a3df481/scratchpad/ecc-src/skills/e2e-testing/SKILL.md",
+      "sourceRelativePath": "skills/e2e-testing/SKILL.md",
+      "destinationPath": "/home/user/paginaweb/.claude/skills/e2e-testing/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "b0e00e7e17cb259101139900816c5528aed18dd10bcf5f9cb42cfc35baf8a755"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-frontend-design-direction",
+      "sourcePath": "/tmp/claude-0/-home-user-paginaweb/f74b9f95-fc59-519b-a18e-bae43a3df481/scratchpad/ecc-src/skills/frontend-design-direction/SKILL.md",
+      "sourceRelativePath": "skills/frontend-design-direction/SKILL.md",
+      "destinationPath": "/home/user/paginaweb/.claude/skills/frontend-design-direction/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "71a40f7bc4a28da01b54527fe5590f6055c93adc630e6ceee8c892b35c980893"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-frontend-design-direction",
+      "sourcePath": "/tmp/claude-0/-home-user-paginaweb/f74b9f95-fc59-519b-a18e-bae43a3df481/scratchpad/ecc-src/skills/frontend-design-direction/scripts/check-evidence.js",
+      "sourceRelativePath": "skills/frontend-design-direction/scripts/check-evidence.js",
+      "destinationPath": "/home/user/paginaweb/.claude/skills/frontend-design-direction/scripts/check-evidence.js",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "f1cefbb0c2e15ea42b82f1b11d063c54cf949acc12b5574046025c62549b6db6"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-seo",
+      "sourcePath": "/tmp/claude-0/-home-user-paginaweb/f74b9f95-fc59-519b-a18e-bae43a3df481/scratchpad/ecc-src/skills/seo/SKILL.md",
+      "sourceRelativePath": "skills/seo/SKILL.md",
+      "destinationPath": "/home/user/paginaweb/.claude/skills/seo/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "4b744d2ff5c9313e903e4e5139322cc98adb9f9778a7231d4826216ab0f6873a"
+    }
+  ]
+}
