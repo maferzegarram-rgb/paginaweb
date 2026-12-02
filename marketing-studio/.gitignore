@@ -1,0 +1,19 @@
+# Heavy / machine-specific (recreate with documentation/README.md)
+.venv/
+.models/
+templates/remotion/node_modules/
+templates/remotion/out/
+# Media: originals and results stay local (or in Drive), not in the public repo
+footage/*
+photos/*
+renders/*
+exports/*
+audio/music/*
+audio/sfx/*
+audio/voice/*
+templates/remotion/public/*
+!templates/remotion/public/fonts/
+!templates/remotion/public/README.md
+!**/.gitkeep
+__pycache__/
+*.pyc

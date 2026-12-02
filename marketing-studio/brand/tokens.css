@@ -1,0 +1,44 @@
+/* Casa Pardo — variables de marca. Importar una vez en el CSS global. */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500;600&display=swap");
+
+:root {
+  /* Color */
+  --marfil: #F7F5F0;          /* fondo principal */
+  --beige-calido: #E8DFD2;    /* fondos de sección, botón secundario */
+  --taupe: #C1A898;           /* líneas y detalles; nunca texto */
+  --marron-tierra: #8A7865;   /* identidad: bloques, overlays, títulos ≥24px */
+  --marron-profundo: #6F5F4E; /* botón principal y enlaces (accesible) */
+  --carbon: #34332F;          /* texto y títulos */
+
+  /* Tipografía */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --text-display: 56px/62px;
+  --text-titulo-1: 36px/44px;
+  --text-titulo-2: 26px/34px;
+  --text-cuerpo: 16px/26px;
+  --text-pequeno: 14px/22px;
+  --text-etiqueta: 12px/16px;   /* mayúsculas, 600, letter-spacing .12em */
+
+  /* Espacio */
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-8: 32px;
+  --space-16: 64px;
+
+  /* Radios */
+  --radius-sm: 2px;  /* fotos */
+  --radius-md: 4px;  /* botones, campos */
+  --radius-lg: 12px; /* tarjetas */
+}
+
+body { background: var(--marfil); color: var(--carbon); font: 400 var(--text-cuerpo) var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; color: var(--carbon); }
+
+.btn { font: 600 var(--text-etiqueta) var(--font-sans); text-transform: uppercase; letter-spacing: .12em;
+       padding: var(--space-4) var(--space-8); border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; }
+.btn-primario { background: var(--marron-profundo); color: var(--marfil); }
+.btn-secundario { background: transparent; color: var(--marfil); border-color: var(--marfil); }   /* sobre el hero */
+.btn-claro { background: var(--beige-calido); color: var(--carbon); }
+.titulo-seccion { font: 400 var(--text-titulo-2) var(--font-display); text-transform: uppercase; letter-spacing: .08em; }
+.hero-overlay { background: color-mix(in srgb, var(--marron-tierra) 60%, transparent); }

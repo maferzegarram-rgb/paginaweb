@@ -1,0 +1,84 @@
+{
+  "hook": {
+    "src": "demo-casa-pardo/piscina-2.webp",
+    "kicker": "Casa Pardo · Miraflores",
+    "title": "Piscina en la azotea con vista al mar",
+    "seconds": 2.6
+  },
+  "shots": [
+    {
+      "src": "demo-casa-pardo/sala-1.webp",
+      "label": "La sala",
+      "caption": "Sofá amplio y Smart TV",
+      "pan": "in",
+      "seconds": 3.0
+    },
+    {
+      "src": "demo-casa-pardo/sala-6.webp",
+      "pan": "up",
+      "seconds": 2.2
+    },
+    {
+      "src": "demo-casa-pardo/cocina-completa-1.webp",
+      "label": "Cocina y comedor",
+      "caption": "Cocina equipada y mesa para 4",
+      "seconds": 3.0
+    },
+    {
+      "src": "demo-casa-pardo/comedor-3.webp",
+      "pan": "down",
+      "seconds": 2.2
+    },
+    {
+      "src": "demo-casa-pardo/habitacion-1-2.webp",
+      "label": "Dormitorios",
+      "caption": "Camas king y queen",
+      "seconds": 3.0
+    },
+    {
+      "src": "demo-casa-pardo/bano-completo-1-4.webp",
+      "label": "2 baños",
+      "seconds": 2.2
+    },
+    {
+      "src": "demo-casa-pardo/balcon-3.webp",
+      "label": "Balcón privado",
+      "caption": "Miraflores a tus pies",
+      "seconds": 3.0
+    },
+    {
+      "src": "demo-casa-pardo/piscina-8.webp",
+      "label": "La azotea",
+      "caption": "Atardeceres sobre el Pacífico",
+      "pan": "in",
+      "seconds": 3.0
+    },
+    {
+      "src": "demo-casa-pardo/gimnasio-1.webp",
+      "label": "Gimnasio y coworking",
+      "seconds": 2.2
+    },
+    {
+      "src": "demo-casa-pardo/area-de-trabajo-2.webp",
+      "pan": "up",
+      "seconds": 2.2
+    }
+  ],
+  "facts": [
+    "2 dormitorios",
+    "2 baños",
+    "4 huéspedes",
+    "Aire acondicionado",
+    "Balcón privado"
+  ],
+  "end": {
+    "src": "demo-casa-pardo/terraza-2.webp",
+    "logo": "demo-casa-pardo/logo-marfil.webp",
+    "title": "Tu hogar en el corazón de Miraflores",
+    "cta": "Reserva ahora",
+    "address": "Av. José Pardo 669 · Miraflores, Lima",
+    "seconds": 4.4
+  },
+  "music": "demo-casa-pardo/ambient-demo.m4a",
+  "musicVolume": 0.55
+}
